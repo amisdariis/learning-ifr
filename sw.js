@@ -1,10 +1,11 @@
 // Learning IFR : cache hors ligne. Ajouter chaque nouveau fichier de modules/ dans SHELL et changer VERSION.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'learning-ifr-' + VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
   './modules/ifr-calcul-mental.js',
+  './modules/010-droit-aerien.js',
   './modules/022-instrumentation.js',
   './sim.js',
   './modules/tour-de-piste.js'
