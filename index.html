@@ -140,6 +140,23 @@ details summary{cursor:pointer;font-size:14px;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);margin:0}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .foot p{margin:0;font-size:13px;color:var(--muted)}
+.fig{background:var(--panel);border-radius:8px;padding:12px;margin:12px 0}
+.fig svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.fig svg text{font-family:var(--f-mono);font-size:11px;fill:#E5ECF1}
+.qfig .fig{margin:0}
+.sg{display:inline-block;font:700 14px var(--f-mono);padding:3px 9px;border-radius:3px;margin:2px 4px 2px 0;letter-spacing:.04em}
+.sg.red{background:#C4161C;color:#fff}.sg.loc{background:#111;color:#F5C400;border:2px solid #F5C400}.sg.dir{background:#F5C400;color:#111}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.navgrid button{padding:6px 0;font:600 13px var(--f-mono)}
+.navgrid .a{background:var(--accent-soft)} .navgrid .f{outline:2px dashed var(--accent);outline-offset:-4px} .navgrid .cur{border-color:var(--accent);border-width:2px}
+.big{font-family:var(--f-display);font-weight:700;font-size:3rem;line-height:1}
+.pass{color:var(--ok)} .fail{color:var(--err)}
+.rv{display:flex;flex-direction:column;gap:6px;padding:14px;border-top:1px solid var(--line)}
+.rv:first-child{border-top:0}
+.rv .ya{font-size:14px} .rv .ya.ko{color:var(--err)} .rv .ya.okk{color:var(--ok)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:7px 12px;font-size:13px}.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
 @media (max-width:480px){.memo dl{grid-template-columns:1fr}.memo dd{margin-bottom:8px}h1{font-size:2rem}.item{grid-template-columns:44px minmax(0,1fr) auto}}
 @media (prefers-reduced-motion:no-preference){.fb{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.4}}}
 </style>
@@ -268,11 +285,12 @@ function render(){
  leavePractice();
  const h=location.hash.replace(/^#\/?/,'');const [kind,arg]=h.split('/');
  route=kind||'home';
- $('back').hidden=route==='home';$('voice').hidden=route!=='p';
+ $('back').hidden=route==='home';$('voice').hidden=route!=='p'&&!(route==='e'&&X&&!X.done);
  window.scrollTo(0,0);
  if(kind==='m'&&MOD[arg])return viewModule(MOD[arg]);
  if(kind==='f'&&BLK[arg])return viewMemo(BLK[arg]);
  if(kind==='p')return viewPractice(arg||'all');
+ if(kind==='e'&&MOD[arg])return viewExam(MOD[arg]);
  if(kind==='s'&&BLK[arg]&&BLK[arg].sim)return LI.sim.view(BLK[arg]);
  viewHome();
 }
@@ -303,7 +321,7 @@ function viewModule(m){
  $('brand').textContent=m.code+' · '+m.title;
  $('view').innerHTML=`
  <div><div class="eyebrow">${m.kind==='atpl'?'ATPL '+m.code:'Pratique'}</div><h1>${esc(m.title)}</h1><p class="lead">${esc(m.intro||'')}</p></div>
- ${m.blocks.some(b=>!b.sim)?`<div class="row"><button type="button" class="primary" id="all">S'entraîner sur toute la matière</button></div>`:''}
+ ${m.blocks.some(b=>!b.sim)?`<div class="row"><button type="button" class="primary" id="all">S'entraîner sur toute la matière</button>${m.kind==='atpl'?`<a class="btn" href="#/e/${m.id}">Examen blanc</a>`:''}</div>`:''}
  <div class="list">${m.blocks.map(b=>{const a=acc([b.id]);return `<div class="block">
    <div class="block-top"><div class="name">${esc(b.title)}</div><span class="meta">${a.t?a.o+'/'+a.t+' · '+a.p+' %':b.sim?'simulateur':nItems(b)+(b.bank?' questions':' types')}</span></div>
    ${a.t?`<div class="bar"><i style="width:${a.p}%"></i></div>`:''}
@@ -340,6 +358,7 @@ function viewPractice(scope){
   <div class="card-head"><div><div class="cat" id="cat"></div><div class="ttl" id="ttl"></div></div>
    <div class="head-r"><a class="btn small ghost" id="memoLink" href="#">Fiche</a><span class="timer" id="timer">0 s</span></div></div>
   <div class="readouts" id="ro"></div>
+  <div class="qfig" id="fig" hidden></div>
   <p class="q" id="q"></p>
   <div class="listen" id="listen" ${voice?'':'hidden'}><span class="dot"></span><span class="heard" id="heard">—</span><button type="button" class="small mic" id="mic">Réécouter</button></div>
   <form class="answer" id="form" autocomplete="off">
@@ -366,7 +385,7 @@ function pickItem(){
 function makeQ({b,it}){
  if(it.g)return Object.assign(it.g(),{type:'num',b});
  const q=it.q,order=[0,1,2,3].slice(0,q.c.length).sort(()=>Math.random()-.5);
- return{type:'qcm',b,t:b.title,q:q.q,choices:order.map(i=>q.c[i]),good:order.indexOf(0),why:q.why,ro:[]};
+ return{type:'qcm',b,t:b.title,q:q.q,choices:order.map(i=>q.c[i]),good:order.indexOf(0),why:q.why,fig:q.fig||'',ro:[]};
 }
 const L='ABCD';
 function nextQ(){
@@ -375,6 +394,7 @@ function nextQ(){
  $('cat').textContent=(cur.b.mod.kind==='atpl'?cur.b.mod.code+' · '+cur.b.mod.title:cur.b.title);$('ttl').textContent=cur.t;
  $('memoLink').href='#/f/'+cur.b.id;
  $('ro').innerHTML=(cur.ro||[]).map(([l,v])=>`<div class="ro"><span>${l}</span><b>${v}</b></div>`).join('');$('ro').hidden=!(cur.ro||[]).length;
+ $('fig').innerHTML=cur.fig||'';$('fig').hidden=!cur.fig;
  $('q').textContent=cur.q;$('fb').innerHTML='';$('nextRow').hidden=true;$('skip').disabled=false;$('heard').textContent='—';
  if(cur.type==='num'){
   $('form').hidden=false;$('choices').hidden=true;$('unit').textContent=cur.u;$('pm').hidden=!cur.neg;
@@ -414,8 +434,9 @@ function judge({skipped,pick}){
   speech=good?`Juste. ${cur.why}`:`${skipped?'Pas de souci.':'Non.'} La bonne réponse est ${L[cur.good]} : ${cur.choices[cur.good]}. ${cur.why}`;
  }
  $('fb').innerHTML=good
-  ?`<div class="fb ok"><div class="verdict">Juste, en ${sec} s. ${cur.type==='num'?'Attendu : ':''}<b>${ansTxt}</b></div><details><summary>Revoir l'explication</summary>${body}</details></div>`
-  :`<div class="fb err"><div class="verdict">${skipped?'Pas de réponse.':'Ta réponse : <b>'+esc(yours)+'</b>.'} Attendu : <b>${ansTxt}</b></div>${body}</div>`;
+  ?`<div class="fb ok"><div class="verdict">Juste, en ${sec} s. ${cur.type==='num'?'Attendu : ':''}<b>${ansTxt}</b></div>${body}${voice?'':'<div><button type="button" class="small ghost" id="sayWhy">Écouter l\'explication</button></div>'}</div>`
+  :`<div class="fb err"><div class="verdict">${skipped?'Pas de réponse.':'Ta réponse : <b>'+esc(yours)+'</b>.'} Attendu : <b>${ansTxt}</b></div>${body}${voice?'':'<div><button type="button" class="small ghost" id="sayWhy">Écouter l\'explication</button></div>'}</div>`;
+ if($('sayWhy'))$('sayWhy').onclick=()=>{unlockTTS();speak(speech)};
  if(voice){lastSpoken=speech;speak(speech,afterVerdict)}else $('next').focus({preventScroll:true});
 }
 function afterVerdict(){if(!voice||phase!=='verdict')return;autoT=setTimeout(()=>{if(voice&&phase==='verdict')nextQ()},1500)}
@@ -435,6 +456,7 @@ function listen(){
 }
 function stopListen(){if(rec){rec.onend=null;try{rec.abort()}catch(e){}rec=null}if($('listen'))$('listen').classList.remove('on')}
 function handleSpeech(alts){
+ if(route==='e')return examSpeech(alts);
  const c=command(alts[0]);
  if(c==='stop'){setVoice(false);return}
  if(c==='repeat'){if(phase==='ask')ask();else speak(lastSpoken,afterVerdict);return}
@@ -456,16 +478,154 @@ function setVoice(on){
   if(!('speechSynthesis' in window))note('Ce navigateur ne sait pas lire à voix haute.');
   else if(!SR)note("La dictée n'est pas disponible ici : je lis les questions, tu réponds au clavier ou en touchant une réponse.");
   else note('');
+  if(route==='e'){if(X&&!X.done)examAsk();return}
   if(route!=='p')return;
   if(phase==='verdict')nextQ();else{clearInterval(tick);ask()}
  }else{clearTimeout(autoT);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();note('');if(route==='p'&&phase==='ask'&&!done)startTimer()}
 }
-function leavePractice(){LI.sim&&LI.sim.stop();clearTimeout(autoT);clearInterval(tick);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();phase='idle'}
+function leavePractice(){clearInterval(examTick);LI.sim&&LI.sim.stop();clearTimeout(autoT);clearInterval(tick);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();phase='idle'}
+
+/* ================= Examen blanc ================= */
+/* Nombre de questions et durée (min) des épreuves ATPL(A) EASA ; réussite à 75 %. */
+const EXAM={'010':[44,60],'021':[80,120],'022':[60,90],'031':[25,75],'032':[45,120],'033':[42,120],'040':[48,90],'050':[84,120],'061':[55,135],'062':[66,90],'070':[42,75],'081':[46,90],'090':[34,60]};
+const PASS=75;
+let X=null,examTick=null,reading=false;
+const unlockTTS=()=>{if(LI.sim&&LI.sim.unlockTTS)LI.sim.unlockTTS()};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function examPlan(m){const all=m.blocks.flatMap(b=>(b.bank||[]).map(q=>({b,q})));const [N,T]=EXAM[m.code]||[40,60];
+ const n=Math.min(N,all.length);return{all,N,T,n,t:Math.max(5,Math.round(T*n/N))}}
+function drawExam(all,n){
+ const g={};all.forEach(x=>(g[x.b.id]=g[x.b.id]||[]).push(x));const gs=Object.values(g).map(shuf);
+ const want=gs.map(x=>x.length*n/all.length),base=want.map(Math.floor);let rem=n-base.reduce((a,b)=>a+b,0);
+ shuf(want.map((w,i)=>[w-base[i],i])).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>base[i]++);
+ return shuf(gs.flatMap((x,i)=>x.slice(0,base[i]))).map(({b,q})=>{const o=shuf([0,1,2,3].slice(0,q.c.length));
+  return{b,q:q.q,fig:q.fig||'',choices:o.map(i=>q.c[i]),good:o.indexOf(0),why:q.why,pick:-1,flag:false}});
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function viewExam(m){
+ if(X&&X.m===m&&!X.done){if(Date.now()>=X.end)return examFinish();$('voice').hidden=false;return examRun()}
+ if(X&&X.m===m&&X.done)return examResult();
+ X=null;$('voice').hidden=true;examIntro(m);
+}
+function examIntro(m){
+ const pl=examPlan(m),hist=((S.exams||{})[m.id]||[]).slice(-3).reverse();
+ $('brand').textContent='Examen blanc · '+m.code;
+ $('view').innerHTML=`
+ <div><div class="eyebrow">ATPL ${m.code} · examen blanc</div><h1>${esc(m.title)}</h1>
+  <p class="lead">${pl.n} questions · ${pl.t} min · réussite à ${PASS} %. Comme à l'examen : aucune correction pendant l'épreuve, tu peux revenir en arrière et marquer des questions. Correction détaillée à la fin.</p></div>
+ ${pl.n<pl.N?`<p class="note">L'épreuve EASA compte ${pl.N} questions en ${pl.T} min. Ce module n'a encore que ${pl.all.length} questions : examen ramené à ${pl.n} questions et ${pl.t} min.</p>`:''}
+ <p class="note">Mode voix : touche « Voix » en haut une fois l'examen lancé. Je lis chaque question, tu réponds « A », « B », « C » ou « D ». Dis aussi « suivante », « précédente », « répète » ou « rendre la copie ».</p>
+ ${hist.length?`<div class="list">${hist.map(h=>`<div class="item"><span class="code ${h.p>=PASS?'pass':'fail'}">${h.p} %</span><div><div class="name">${h.s}/${h.n}</div><div class="meta">${new Date(h.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</div></div><span></span></div>`).join('')}</div>`:''}
+ <div class="row"><button type="button" class="primary" id="startEx">Commencer l'examen</button><a class="btn ghost" href="#/m/${m.id}">Retour à la matière</a></div>`;
+ $('startEx').onclick=()=>{unlockTTS();X={m,qs:drawExam(pl.all,pl.n),i:0,t0:Date.now(),end:Date.now()+pl.t*60000,done:false};$('voice').hidden=false;examRun()};
+}
+function examRun(){
+ $('brand').textContent='Examen blanc · '+X.m.code;
+ $('view').innerHTML=`
+ <p class="note" id="voiceNote" hidden></p>
+ <article class="card">
+  <div class="card-head"><div><div class="cat" id="exCat"></div><div class="ttl" id="exNum"></div></div><span class="timer" id="exTime"></span></div>
+  <div class="qfig" id="fig" hidden></div>
+  <p class="q" id="q"></p>
+  <div class="listen" id="listen" ${voice?'':'hidden'}><span class="dot"></span><span class="heard" id="heard">—</span><button type="button" class="small mic" id="mic">Réécouter</button></div>
+  <div class="choices" id="choices"></div>
+  <div class="row"><button type="button" id="prev">‹ Précédente</button><button type="button" class="ghost" id="flag">Marquer</button><button type="button" class="primary" id="nxt" style="margin-left:auto">Suivante ›</button></div>
+ </article>
+ <section><div class="row" style="justify-content:space-between"><h2>Copie</h2><span class="meta" id="exCount"></span></div><div style="height:10px"></div><div class="navgrid" id="grid"></div></section>
+ <div class="row"><button type="button" class="primary" id="finish">Rendre la copie</button><span class="note" id="finNote"></span></div>`;
+ $('prev').onclick=()=>examGo(X.i-1);$('nxt').onclick=()=>examGo(X.i+1);
+ $('flag').onclick=()=>{const q=X.qs[X.i];q.flag=!q.flag;examShow(false)};
+ $('mic').onclick=()=>{retries=0;listen()};
+ let armed=false;$('finish').onclick=()=>{const left=X.qs.filter(q=>q.pick<0).length;
+  if(!armed){armed=true;$('finish').textContent='Confirmer';$('finNote').textContent=left?left+' question'+(left>1?'s':'')+' sans réponse.':'Toutes les questions ont une réponse.';
+   setTimeout(()=>{armed=false;if($('finish')){$('finish').textContent='Rendre la copie';$('finNote').textContent=''}},4000);return}
+  examFinish()};
+ clearInterval(examTick);const tk=()=>{const r=(X.end-Date.now())/1000;if($('exTime'))$('exTime').textContent=mmss(r);if(r<=0)examFinish()};tk();examTick=setInterval(tk,500);
+ examShow(voice);
+}
+function examShow(say){
+ const q=X.qs[X.i],n=X.qs.length;phase='ask';
+ $('exCat').textContent=X.m.code+' · '+X.m.title;$('exNum').textContent='Question '+(X.i+1)+' / '+n;
+ $('fig').innerHTML=q.fig;$('fig').hidden=!q.fig;$('q').textContent=q.q;
+ $('choices').innerHTML=q.choices.map((c,i)=>`<button type="button" class="choice${q.pick===i?' sel':''}" data-i="${i}" aria-pressed="${q.pick===i}"><span class="k">${L[i]}</span><span>${esc(c)}</span></button>`).join('');
+ $('choices').querySelectorAll('.choice').forEach(b=>b.onclick=()=>examPick(+b.dataset.i,false));
+ $('prev').disabled=X.i===0;$('nxt').textContent=X.i===n-1?'Fin ›':'Suivante ›';$('nxt').disabled=X.i===n-1;
+ $('flag').textContent=q.flag?'Marquée':'Marquer';$('flag').setAttribute('aria-pressed',q.flag);
+ const done=X.qs.filter(x=>x.pick>=0).length;$('exCount').textContent=done+'/'+n+' répondues';
+ $('grid').innerHTML=X.qs.map((x,i)=>`<button type="button" data-i="${i}" class="${x.pick>=0?'a':''} ${x.flag?'f':''} ${i===X.i?'cur':''}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+ $('grid').querySelectorAll('button').forEach(b=>b.onclick=()=>examGo(+b.dataset.i));
+ if(say)examAsk();
+}
+function examGo(i){if(i<0||i>=X.qs.length)return;X.i=i;stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();examShow(voice);if(!voice)window.scrollTo(0,0)}
+function examPick(k,byVoice){
+ const q=X.qs[X.i];q.pick=k;
+ if(!voice){examShow(false);return}
+ examShow(false);const last=X.i===X.qs.length-1;
+ speak(L[k]+'.',()=>{if(route!=='e'||!X||X.done)return;
+  if(!last){X.i++;examShow(true)}
+  else{const left=X.qs.filter(x=>x.pick<0).length;speak(`C'était la dernière question. ${left?left+' sans réponse. ':''}Dis « rendre la copie », ou « question » suivi d'un numéro pour y revenir.`,listen)}});
+}
+function examAsk(){if(!X||X.done)return;const q=X.qs[X.i];phase='ask';retries=0;if($('heard'))$('heard').textContent='…';
+ speak(`Question ${X.i+1}. ${q.fig?'Regarde le schéma. ':''}${q.q} `+q.choices.map((c,i)=>`Réponse ${L[i]} : ${c}.`).join(' '),()=>{if(route==='e'&&X&&!X.done)listen()})}
+function examSpeech(alts){
+ const t=alts[0].toLowerCase();
+ if(/rend(re|s)? (la |ma )?copie|fin de l.examen|termine[rz]? l.examen/.test(t)){examFinish();return}
+ const nq=t.match(/question (\d+)/);if(nq){examGo(+nq[1]-1);return}
+ if(/pr[ée]c[ée]dente|retour/.test(t)){examGo(X.i-1);return}
+ const c=command(t);
+ if(c==='stop'){setVoice(false);return}
+ if(c==='repeat'){examAsk();return}
+ if(c==='next'||c==='skip'){if(X.i<X.qs.length-1)examGo(X.i+1);else speak('Dernière question. Dis « rendre la copie ».',listen);return}
+ let k=-1;for(const a of alts){k=parseLetter(a);if(k>=0&&k<X.qs[X.i].choices.length)break}
+ if(k<0||k>=X.qs[X.i].choices.length){retries=0;speak("Je n'ai pas compris. Dis A, B, C ou D.",listen);return}
+ examPick(k,true);
+}
+function examFinish(){
+ if(!X||X.done)return;clearInterval(examTick);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();
+ X.done=true;X.t1=Math.min(Date.now(),X.end);phase='idle';
+ let ok=0;X.qs.forEach(q=>{const g=q.pick===q.good;if(g)ok++;const st=S.by[q.b.id]||(S.by[q.b.id]={t:0,o:0});st.t++;if(g)st.o++});
+ S.tot+=X.qs.length;S.ok+=ok;X.ok=ok;X.p=Math.round(ok/X.qs.length*100);
+ S.exams=S.exams||{};(S.exams[X.m.id]=S.exams[X.m.id]||[]).push({d:Date.now(),s:ok,n:X.qs.length,p:X.p});save();
+ $('voice').hidden=true;
+ if(route==='e')examResult();
+ if(voice)speak(`Copie rendue. ${ok} sur ${X.qs.length}, soit ${X.p} pour cent. ${X.p>=PASS?'Examen réussi.':'En dessous des 75 pour cent.'}`);
+}
+function examResult(){
+ const m=X.m,n=X.qs.length,bad=X.qs.filter(q=>q.pick!==q.good);
+ const byB={};X.qs.forEach(q=>{const r=byB[q.b.id]||(byB[q.b.id]={b:q.b,t:0,o:0});r.t++;if(q.pick===q.good)r.o++});
+ const weak=Object.values(byB).filter(r=>r.o<r.t).sort((a,b)=>a.o/a.t-b.o/b.t);
+ $('brand').textContent='Résultat · '+m.code;
+ $('view').innerHTML=`
+ <div><div class="eyebrow">ATPL ${m.code} · examen blanc</div><h1>${esc(m.title)}</h1></div>
+ <article class="card"><div class="row" style="align-items:baseline;gap:16px"><span class="big ${X.p>=PASS?'pass':'fail'}">${X.p} %</span>
+  <div><div class="verdict ${X.p>=PASS?'pass':'fail'}">${X.p>=PASS?'Réussi':'Non réussi'} · seuil ${PASS} %</div><div class="meta">${X.ok}/${n} justes · ${X.qs.filter(q=>q.pick<0).length} sans réponse · ${mmss((X.t1-X.t0)/1000)} utilisées</div></div></div>
+  ${weak.length?`<div><div class="cat">À revoir</div><div class="list" style="margin-top:8px">${weak.map(r=>`<a class="item" href="#/f/${r.b.id}"><span class="code">${r.o}/${r.t}</span><div><div class="name">${esc(r.b.title)}</div></div><span class="chev">›</span></a>`).join('')}</div></div>`:''}
+  <div class="row"><button type="button" class="primary" id="again">Nouvel examen</button><button type="button" id="readAll">Écouter la correction</button></div>
+ </article>
+ <section><div class="row" style="justify-content:space-between"><h2>Correction</h2><div class="seg"><button type="button" id="fErr" aria-pressed="true">Erreurs (${bad.length})</button><button type="button" id="fAll" aria-pressed="false">Toutes (${n})</button></div></div>
+  <div style="height:10px"></div><div class="list" id="rvList"></div></section>`;
+ let only=bad.length>0;
+ const fill=()=>{$('fErr').setAttribute('aria-pressed',only);$('fAll').setAttribute('aria-pressed',!only);
+  const list=X.qs.map((q,i)=>({q,i})).filter(x=>!only||x.q.pick!==x.q.good);
+  $('rvList').innerHTML=list.length?list.map(({q,i})=>`<div class="rv"><div class="cat">${i+1} · ${esc(q.b.title)}</div>${q.fig?`<div class="qfig">${q.fig}</div>`:''}<div>${esc(q.q)}</div>
+   ${q.pick===q.good?`<div class="ya okk">Ta réponse : <b>${L[q.pick]}. ${esc(q.choices[q.pick])}</b></div>`:`<div class="ya ko">${q.pick<0?'Pas de réponse.':'Ta réponse : <b>'+L[q.pick]+'. '+esc(q.choices[q.pick])+'</b>'}</div><div class="ya okk">Bonne réponse : <b>${L[q.good]}. ${esc(q.choices[q.good])}</b></div>`}
+   <p class="tip">${esc(q.why)}</p><div><button type="button" class="small ghost" data-say="${i}">Écouter l'explication</button></div></div>`).join(''):'<div class="rv"><p class="tip">Aucune erreur.</p></div>';
+  $('rvList').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{unlockTTS();reading=false;speak(corrSpeech(X.qs[+b.dataset.say],+b.dataset.say))})};
+ $('fErr').onclick=()=>{only=true;fill()};$('fAll').onclick=()=>{only=false;fill()};fill();
+ $('again').onclick=()=>{X=null;viewExam(m)};
+ $('readAll').onclick=()=>{unlockTTS();if(reading){reading=false;speechSynthesis.cancel();$('readAll').textContent='Écouter la correction';return}
+  const list=X.qs.map((q,i)=>({q,i})).filter(x=>!only||x.q.pick!==x.q.good);if(!list.length)return;
+  reading=true;$('readAll').textContent='Arrêter la lecture';let k=0;
+  const nx=()=>{if(!reading||route!=='e')return;if(k>=list.length){reading=false;if($('readAll'))$('readAll').textContent='Écouter la correction';return}
+   const {q,i}=list[k++];speak(corrSpeech(q,i),nx)};nx()};
+}
+function corrSpeech(q,i){return `Question ${i+1}. ${q.q} `+(q.pick===q.good?`Tu as répondu juste : ${q.choices[q.good]}. `:`${q.pick<0?"Tu n'as pas répondu. ":'Tu as répondu '+L[q.pick]+' : '+q.choices[q.pick]+'. '}La bonne réponse est ${L[q.good]} : ${q.choices[q.good]}. `)+q.why}
 
 /* ================= Navigation, clavier, installation ================= */
 $('back').onclick=()=>{if(history.length>1)history.back();else go('/')};
 $('voice').onclick=()=>setVoice(!voice);
-document.addEventListener('keydown',e=>{if(route!=='p'||!cur)return;
+document.addEventListener('keydown',e=>{if(route==='e'&&X&&!X.done&&!e.metaKey&&!e.ctrlKey){const i='abcd'.indexOf(e.key.toLowerCase());if(i>=0&&i<X.qs[X.i].choices.length)examPick(i,false);else if(e.key==='ArrowRight')examGo(X.i+1);else if(e.key==='ArrowLeft')examGo(X.i-1);return}
+ if(route!=='p'||!cur)return;
  if(e.key==='Enter'&&done&&document.activeElement!==$('next')){e.preventDefault();nextQ();return}
  if(!done&&cur.type==='qcm'){const i='abcd'.indexOf(e.key.toLowerCase());if(i>=0&&i<cur.choices.length)judge({pick:i})}});
 window.addEventListener('hashchange',render);

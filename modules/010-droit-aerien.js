@@ -4,6 +4,57 @@
    Attention : certaines valeurs ont pu évoluer depuis 2014 (SERA, Part-FCL) ; l'examen suit les LO EASA en vigueur. */
 (function(){
 const B=[];
+/* ---- Schémas (SVG sur fond sombre) ---- */
+const FIG=(svg,vb)=>`<figure class="fig"><svg viewBox="${vb}" role="img">${svg}</svg></figure>`;
+const LC={W:'#FFFFFF',R:'#FF4D4D',G:'#3ECF6E',Y:'#FFD23F',B:'#4D8DFF'};
+/* PAPI : 4 lettres W/R vues du pilote, de gauche à droite */
+const papi=s=>FIG(`<rect x="10" y="44" width="260" height="10" fill="#3A4148"/>`+[...s].map((c,i)=>`<circle cx="${40+i*34}" cy="30" r="11" fill="${LC[c]}"/>`).join('')+`<text x="190" y="52">piste →</text>`,'0 0 280 62');
+const sign=(c,t)=>`<span class="sg ${c}">${t}</span>`;
+const FIG_HOLD=FIG(`
+<path d="M150 110 L150 15 A95 95 0 0 1 239.3 142.5 Z" fill="#6FDCFA" fill-opacity=".22"/>
+<path d="M150 110 L60.7 77.5 A95 95 0 0 1 150 15 Z" fill="#F064B2" fill-opacity=".3"/>
+<path d="M150 110 L239.3 142.5 A95 95 0 0 1 60.7 77.5 Z" fill="#52C78C" fill-opacity=".22"/>
+<line x1="35" y1="68" x2="265" y2="152" stroke="#E5ECF1" stroke-dasharray="4 4"/>
+<line x1="150" y1="8" x2="150" y2="110" stroke="#E5ECF1" stroke-dasharray="4 4"/>
+<path d="M150 190 L150 110 A20 20 0 0 1 190 110 L190 190 A20 20 0 0 1 150 190" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+<path d="M144 150 L150 138 L156 150" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+<circle cx="150" cy="110" r="4.5" fill="#fff"/>
+<text x="196" y="62">1 · parallèle</text><text x="196" y="76">110°</text>
+<text x="62" y="40">2 · décalée</text><text x="62" y="54">70°</text>
+<text x="40" y="160">3 · directe</text><text x="40" y="174">180°</text>
+<text x="200" y="160">attente</text><text x="200" y="174">à droite</text>
+<text x="230" y="120">70°</text>`,'0 0 300 216');
+const FIG_RWY=FIG(`
+<rect x="10" y="20" width="320" height="80" fill="#3A4148"/>
+${[0,1,2,3,4,5].map(i=>`<rect x="16" y="${24+i*5.4}" width="28" height="3" fill="#fff"/><rect x="16" y="${66+i*5.4}" width="28" height="3" fill="#fff"/>`).join('')}
+<text x="66" y="60" transform="rotate(90 66 60)" text-anchor="middle" style="font:700 22px var(--f-mono);fill:#fff">09</text>
+${[100,140,180,220,260,300].map(x=>`<rect x="${x}" y="58.5" width="22" height="3" fill="#fff"/>`).join('')}
+${[[104,3],[214,2],[254,2],[294,1]].map(([x,k])=>[...Array(k)].map((_,j)=>`<rect x="${x}" y="${26+j*5}" width="18" height="3" fill="#fff"/><rect x="${x}" y="${91-j*5}" width="18" height="3" fill="#fff"/>`).join('')).join('')}
+<rect x="150" y="34" width="44" height="8" fill="#fff"/><rect x="150" y="78" width="44" height="8" fill="#fff"/>
+<text x="10" y="14">seuil</text><text x="56" y="14">numéro</text><text x="150" y="14">point d'aiming</text>
+<text x="10" y="116">→ approche</text><text x="196" y="116">zone de toucher · axe</text>`,'0 0 340 122');
+const FIG_HPM=FIG(`
+<rect x="30" y="18" width="90" height="120" fill="#3A4148"/><rect x="180" y="18" width="90" height="120" fill="#3A4148"/>
+<rect x="10" y="0" width="280" height="14" fill="#3A4148"/><text x="122" y="11">piste</text>
+<line x1="75" y1="18" x2="75" y2="138" stroke="#FFD23F" stroke-width="2"/><line x1="225" y1="18" x2="225" y2="138" stroke="#FFD23F" stroke-width="2"/>
+<line x1="30" y1="60" x2="120" y2="60" stroke="#FFD23F" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="30" y1="67" x2="120" y2="67" stroke="#FFD23F" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="30" y1="76" x2="120" y2="76" stroke="#FFD23F" stroke-width="3"/>
+<line x1="30" y1="83" x2="120" y2="83" stroke="#FFD23F" stroke-width="3"/>
+<line x1="180" y1="62" x2="270" y2="62" stroke="#FFD23F" stroke-width="3"/><line x1="180" y1="80" x2="270" y2="80" stroke="#FFD23F" stroke-width="3"/>
+${[...Array(12)].map((_,i)=>`<line x1="${184+i*7.5}" y1="62" x2="${184+i*7.5}" y2="80" stroke="#FFD23F" stroke-width="2.5"/>`).join('')}
+<text x="38" y="152">schéma A</text><text x="188" y="152">schéma B</text>
+<text x="124" y="122">↑ on</text><text x="124" y="134">roule</text>`,'0 0 300 160');
+const FIG_LIGHTS=FIG(`
+<rect x="70" y="28" width="250" height="54" fill="#3A4148"/>
+${[12,22,32,42,52,62].map(x=>`<circle cx="${x}" cy="55" r="2.6" fill="${LC.W}"/>`).join('')}${[41,47,63,69].map(y=>`<circle cx="32" cy="${y}" r="2.6" fill="${LC.W}"/>`).join('')}
+${[...Array(9)].map((_,i)=>`<circle cx="72" cy="${31+i*6}" r="2.6" fill="${LC.G}"/>`).join('')}
+${[...Array(12)].map((_,i)=>{const x=86+i*20;const c=x>250?LC.Y:LC.W;return `<circle cx="${x}" cy="28" r="2.6" fill="${c}"/><circle cx="${x}" cy="82" r="2.6" fill="${c}"/>`}).join('')}
+${[...Array(24)].map((_,i)=>{const x=82+i*10;const c=x>=290?LC.R:x>=240?(i%2?LC.R:LC.W):LC.W;return `<circle cx="${x}" cy="55" r="2" fill="${c}"/>`}).join('')}
+${[...Array(9)].map((_,i)=>`<circle cx="318" cy="${31+i*6}" r="2.6" fill="${LC.R}"/>`).join('')}
+<text x="4" y="20">rampe</text><text x="66" y="20">seuil vert</text><text x="206" y="20">bords jaunes</text>
+<text x="86" y="98">axe blanc</text><text x="326" y="98" text-anchor="end">puis rouge/blanc, rouge</text><text x="326" y="111" text-anchor="end">extrémité rouge</text>`,'0 0 330 116');
+
 
 /* ================= 1. Définitions ================= */
 B.push({id:'010-01',title:'1 · Définitions',
@@ -595,7 +646,7 @@ bank:[
 
 /* ================= 10. Attentes ================= */
 B.push({id:'010-10',title:'10 · Procédures d\'attente',
-memo:`
+memo:`${FIG_HOLD}<p class="tip">Attente standard à droite, axe d'arrivée vers le repère. Les secteurs dépendent du cap d'arrivée sur le repère ; ±5° de tolérance aux limites.</p>
 <h3>Circuit standard</h3>
 <dl>
 <dt>Sens</dt><dd>virages à <b>droite</b> (gauche si publié)</dd>
@@ -625,6 +676,9 @@ memo:`
 <li>Séparation verticale entre avions empilés : 1000 ft.</li>
 <li>Pour un départ à heure fixe, ajuster les branches pour quitter le repère à l'heure.</li></ul>`,
 bank:[
+{fig:FIG_HOLD,q:"Attente standard à droite, axe d'arrivée 360°. Tu arrives sur le repère au cap 220°. Quelle entrée ?",c:["Parallèle","Décalée (teardrop)","Directe","Indifférente"],why:"Caps d'arrivée de 180° à 290° : parallèle (secteur 1, 110°)."},
+{fig:FIG_HOLD,q:"Attente standard à droite, axe d'arrivée 360°. Tu arrives sur le repère au cap 150°. Quelle entrée ?",c:["Décalée (teardrop)","Parallèle","Directe","Indifférente"],why:"Caps d'arrivée de 110° à 180° : décalée (secteur 2, 70°)."},
+{fig:FIG_HOLD,q:"Attente standard à droite, axe d'arrivée 360°. Tu arrives sur le repère au cap 040°. Quelle entrée ?",c:["Directe","Parallèle","Décalée (teardrop)","Indifférente"],why:"Caps d'arrivée de 290° à 110° (par le nord) : directe (secteur 3, 180°)."},
 {q:"Sauf indication contraire, les virages d'un circuit d'attente se font :",c:["À droite","À gauche","Dans le sens du vent","Au choix du pilote"],why:"Circuit standard à droite."},
 {q:"Dans une attente, l'inclinaison est de :",c:["Taux 1 ou 25°, la plus faible des deux","Taux 1 ou 20°, la plus faible","25° constants","30° maximum"],why:"Taux 1 ou 25°."},
 {q:"À FL150, la branche d'éloignement d'une attente dure :",c:["1 min 30","1 min","2 min","45 s"],why:"1 min jusqu'à 14 000 ft, 1 min 30 au-dessus."},
@@ -1113,7 +1167,7 @@ bank:[
 
 /* ================= 20. Aides visuelles, marques et panneaux ================= */
 B.push({id:'010-20',title:'20 · Marques et panneaux',
-memo:`
+memo:`${FIG_RWY}${FIG_HPM}<p>${sign('red','09-27')}${sign('red','CAT II')}${sign('loc','B')}${sign('dir','← A')}${sign('dir','C →')}</p><p class="tip">Obligation : blanc sur rouge · Position : jaune sur noir · Direction : noir sur jaune.</p>
 <h3>Aides de signalisation</h3>
 <ul><li>Manche à air : cône tronqué d'au moins 3,6 m de long, 0,9 m de diamètre ; blanche ou orange ; la principale entourée d'un cercle blanc de 15 m ; éclairée si usage de nuit.</li>
 <li>T d'atterrissage : blanc ou orange.</li>
@@ -1146,6 +1200,11 @@ memo:`
 <dt>Lettres évitées</dt><dd>I, O, X pour les voies de circulation</dd>
 </dl>`,
 bank:[
+{fig:`<p>${sign('red','27-09')}</p>`,q:"Ce panneau est :",c:["Un panneau d'obligation (point d'attente de piste)","Un panneau de position","Un panneau de direction","Un panneau de destination"],why:"Blanc sur rouge = obligation : on ne le franchit pas sans autorisation."},
+{fig:`<p>${sign('loc','B')}</p>`,q:"Ce panneau indique :",c:["La voie de circulation sur laquelle tu te trouves","La direction de la voie B","Une interdiction d'entrer sur B","Le point d'attente B"],why:"Jaune sur noir = panneau de position."},
+{fig:`<p>${sign('dir','← A')}</p>`,q:"Ce panneau indique :",c:["La direction de la voie de circulation A","Ta position sur la voie A","Un point d'attente sur A","La fin de la voie A"],why:"Noir sur jaune = direction ou destination."},
+{fig:FIG_HPM,q:"Tu roules vers la piste (du bas vers le haut). Quel marquage correspond au point d'attente le plus proche de la piste ?",c:["Le schéma A, lignes continues de ton côté","Le schéma B","Aucun, ce sont des marques de bord","Les deux sont équivalents"],why:"Schéma A : on s'arrête devant les lignes continues ; on peut franchir dans l'autre sens (côté pointillés) pour dégager."},
+{fig:FIG_RWY,q:"Cette piste fait 45 m de large. Combien de bandes de seuil doit-elle avoir ?",c:["12","8","16","6"],why:"6 de chaque côté de l'axe : 12 bandes pour 45 m."},
 {q:"Une piste de 45 m de large comporte un marquage de seuil de :",c:["12 bandes","8 bandes","16 bandes","6 bandes"],why:"18 m → 4, 23 m → 6, 30 m → 8, 45 m → 12, 60 m → 16."},
 {q:"Sur une piste de 2400 m de LDA ou plus, le point d'aiming commence à :",c:["400 m du seuil","300 m du seuil","250 m du seuil","150 m du seuil"],why:"300 m entre 1200 et 2400 m de LDA."},
 {q:"Les marques de piste sont :",c:["Blanches","Jaunes","Blanches et rouges","Jaunes cernées de noir"],why:"Voies de circulation et parkings : jaunes."},
@@ -1162,7 +1221,7 @@ bank:[
 
 /* ================= 21. Balisage lumineux ================= */
 B.push({id:'010-21',title:'21 · Balisage lumineux',
-memo:`
+memo:`${FIG_LIGHTS}${papi('WWRR')}<p class="tip">PAPI sur le plan : deux blancs, deux rouges.</p>
 <h3>Généralités</h3>
 <ul><li>Feux surélevés : frangibles et assez bas pour les hélices et les nacelles.</li>
 <li>Feux éteints : rallumables en moins d'1 h. Sans alimentation de secours, feux de secours au moins sur la piste principale.</li>
@@ -1199,6 +1258,11 @@ memo:`
 <dt>Feux de protection de piste</dt><dd>jaunes clignotants (configurations A et B)</dd>
 </dl>`,
 bank:[
+{fig:papi('WWWR'),q:"Que t'indique ce PAPI ?",c:["Légèrement au-dessus du plan","Sur le plan","Légèrement en dessous du plan","Très en dessous du plan"],why:"3 blancs + 1 rouge = un peu haut. 2 + 2 = sur le plan."},
+{fig:papi('RRRR'),q:"Que t'indique ce PAPI ?",c:["Nettement en dessous du plan","Légèrement en dessous du plan","Sur le plan","Nettement au-dessus du plan"],why:"4 rouges = trop bas : remettre de la puissance, voire remise de gaz."},
+{fig:papi('WRRR'),q:"Que t'indique ce PAPI ?",c:["Légèrement en dessous du plan","Sur le plan","Légèrement au-dessus du plan","Nettement en dessous du plan"],why:"1 blanc + 3 rouges = un peu bas."},
+{fig:papi('WWRR'),q:"Que t'indique ce PAPI ?",c:["Sur le plan","Légèrement au-dessus du plan","Légèrement en dessous du plan","PAPI en panne"],why:"Deux blancs, deux rouges : sur le plan nominal (en général 3°)."},
+{fig:FIG_LIGHTS,q:"Sur ce schéma, quelle couleur ont les feux de seuil ?",c:["Verts","Rouges","Blancs","Jaunes"],why:"Seuil vert vers l'approche, extrémité rouge."},
 {q:"Une rampe d'approche Calvert complète comporte :",c:["5 barres","4 barres","3 barres","2 barres"],why:"Espacées de 150 m sur 900 m."},
 {q:"Longueur d'une rampe d'approche CAT I :",c:["900 m","420 m","600 m","1200 m"],why:"Rampe simple : au moins 420 m."},
 {q:"Les feux d'extrémité de piste sont :",c:["Rouges","Verts","Blancs","Jaunes"],why:"Les feux de seuil sont verts vers l'approche."},

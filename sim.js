@@ -4,7 +4,7 @@
    Un scénario = liste de phases {id, name, leg, cue, dur, win, to:{agl,ias,vs,hdg,pos,pitch}, actions:[{c, set|check, label, why, say}]}. */
 (function(){
 const SIM={panels:{},registerPanel(p){this.panels[p.id]=p}};
-LI.sim=SIM;
+LI.sim=SIM;SIM.unlockTTS=()=>unlockTTS();
 
 /* ---------- géométrie ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
