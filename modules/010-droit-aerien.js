@@ -1216,6 +1216,197 @@ bank:[
 {q:"Les feux de zone de toucher s'étendent depuis le seuil sur :",c:["900 m","300 m","600 m","1200 m"],why:"Sur les pistes CAT II/III de 1800 m et plus."}
 ]});
 
+/* ================= 22. Balisage des obstacles et services d'aérodrome ================= */
+B.push({id:'010-22',title:"22 · Obstacles et services d'aérodrome",
+memo:`
+<h3>Obstacles</h3>
+<ul><li>OIS (surface d'identification des obstacles) : jusqu'à <b>15 km</b> de l'aérodrome ; plan intérieur jusqu'à 45 m, plan extérieur jusqu'à 150 m. Obstacles publiés dans l'AIP.</li>
+<li>En route (au-delà de 15 km) : obstacle si plus de <b>150 m</b> de haut.</li>
+<li>Couleurs : orange ou rouge (alternées avec du blanc) ; sinon fanions ou balises. Câbles aériens : sphères colorées.</li>
+<li>Véhicules : couleur vive unique ; jaune pour les véhicules de service, rouge ou vert-jaune pour les véhicules d'urgence ; feux <b>jaunes à éclats</b> basse intensité ; remorques et passerelles : rouge fixe. Urgence en intervention : feux bleus à éclats en plus.</li></ul>
+<h3>Feux d'obstacle</h3>
+<dl>
+<dt>Basse intensité</dt><dd>rouges fixes</dd>
+<dt>Moyenne intensité</dt><dd>rouges à éclats, 20 à 60/min (blancs à éclats si associés à la haute intensité) ; objet étendu ou plus de 45 m</dd>
+<dt>Haute intensité</dt><dd><b>blancs à éclats</b>, 40 à 60/min, de jour comme de nuit ; objet de plus de 150 m ; sur un pylône : milieu, sommet, bas</dd>
+<dt>Objet haut</dt><dd>feux intermédiaires espacés de 45 m au plus</dd>
+</dl>
+<h3>Zones à usage restreint</h3>
+<ul><li>Piste ou voie fermée : croix, <b>blanche</b> sur piste (à chaque extrémité, puis tous les 300 m au plus), <b>jaune</b> sur voie de circulation. Fermeture définitive : marquages normaux effacés, feux éteints.</li>
+<li>Avant le seuil, surface revêtue de plus de 60 m non utilisable : chevrons jaunes pointant vers la piste.</li></ul>
+<h3>Sauvetage et lutte incendie (RFF)</h3>
+<ul><li>Objectif : sauver des vies.</li>
+<li>Catégorie de l'aérodrome selon la <b>longueur hors tout</b> du plus long avion, puis +1 si le fuselage est plus large que le maximum de la catégorie. 10 catégories (cat 1 &lt; 9 m … cat 10 jusqu'à 90 m).</li>
+<li>Moins de 700 mouvements de l'avion de la plus haute catégorie sur les 3 mois les plus chargés : une catégorie en dessous permise.</li>
+<li>Délai d'intervention : <b>3 minutes</b> jusqu'à l'extrémité de chaque piste, dans de bonnes conditions ; le premier véhicule projette au moins 50 % de son débit.</li>
+<li>Routes d'accès d'urgence vers les zones d'approche jusqu'à 1000 m du seuil.</li></ul>`,
+bank:[
+{q:"Les feux d'obstacle haute intensité sont :",c:["Blancs à éclats","Rouges fixes","Rouges à éclats","Jaunes à éclats"],why:"Utilisés de jour comme de nuit, pour les objets de plus de 150 m."},
+{q:"Les feux d'obstacle basse intensité sur un objet fixe sont :",c:["Rouges fixes","Rouges à éclats","Blancs à éclats","Jaunes fixes"],why:"Moyenne intensité : rouges à éclats."},
+{q:"Les véhicules sur l'aire de mouvement portent des feux :",c:["Jaunes à éclats basse intensité","Rouges fixes","Bleus fixes","Blancs à éclats haute intensité"],why:"Bleus à éclats en plus pour les véhicules d'urgence en intervention."},
+{q:"Le délai d'intervention visé par le service de sauvetage et lutte incendie est :",c:["3 minutes jusqu'à l'extrémité de chaque piste","2 minutes jusqu'au milieu de la piste","5 minutes n'importe où sur l'aérodrome","1 minute jusqu'au seuil"],why:"Dans des conditions optimales de visibilité et d'état de surface."},
+{q:"La catégorie RFF d'un aérodrome se détermine d'abord par :",c:["La longueur hors tout du plus long avion l'utilisant","La masse maximale au décollage","Le nombre de passagers","La longueur de la piste"],why:"Puis +1 catégorie si la largeur du fuselage dépasse le maximum."},
+{q:"Une croix sur une voie de circulation fermée est :",c:["Jaune","Blanche","Rouge","Orange"],why:"Blanche sur une piste."},
+{q:"Sur une piste fermée, les croix sont espacées au maximum de :",c:["300 m","150 m","500 m","600 m"],why:"Plus une à chaque extrémité."},
+{q:"Au-delà de 15 km d'un aérodrome, un objet est en général considéré comme obstacle en route s'il dépasse :",c:["150 m","45 m","100 m","300 m"],why:"Moins haut s'il est près de routes d'hélicoptères."},
+{q:"Sur un objet de plus de 45 m balisé en basse ou moyenne intensité, on ajoute des feux intermédiaires espacés de :",c:["45 m au plus","30 m au plus","90 m au plus","150 m au plus"],why:"Répartis entre le sommet et le sol."},
+{q:"Une surface revêtue de plus de 60 m avant le seuil, non utilisable, est marquée par :",c:["Des chevrons pointant vers la piste","Des flèches blanches","Une croix jaune","Des bandes latérales rouges"],why:"Pour décourager toute utilisation."}
+]});
+
+/* ================= 23. Facilitation ================= */
+B.push({id:'010-23',title:'23 · Facilitation',
+memo:`
+<h3>Cadre</h3>
+<ul><li><b>Annexe 9</b> : entrée et sortie des aéronefs, équipages, passagers, bagages et fret (douane, immigration, santé).</li>
+<li>Articles 22, 23 et 37 de Chicago : faciliter, éviter les retards, normaliser les procédures.</li>
+<li>Procédures pas moins favorables que pour les autres modes de transport ; aucun document hors Annexe 9 exigé.</li></ul>
+<h3>Documents</h3>
+<dl>
+<dt>Déclaration générale</dt><dd>immatriculation, vol, route, nombre d'équipage et de passagers, déclaration sanitaire ; signée par le <b>commandant de bord ou l'agent autorisé</b></dd>
+<dt>Manifestes</dt><dd>passagers ; fret (n° de LTA, nombre de colis, nature)</dd>
+<dt>Liste d'avitaillement</dt><dd>biens pour passagers et équipage, et pour l'exploitation (carburant, lubrifiants)</dd>
+<dt>Exemplaires</dt><dd>3 au plus de chaque document</dd>
+<dt>Forme</dt><dd>tapés, électroniques ou manuscrits à l'encre ou crayon indélébile, en capitales</dd>
+<dt>Bagages</dt><dd>pas de liste du nombre de bagages accompagnés ; déclaration <b>orale</b> acceptée ; bagages non accompagnés : procédure simplifiée du fret</dd>
+</dl>
+<h3>Arrivée et séjour</h3>
+<ul><li>Vol non régulier, atterrissage pour raison non commerciale : le plan de vol vaut préavis s'il est reçu au moins <b>2 h</b> avant l'arrivée, sur un aéroport international désigné.</li>
+<li>Certificat de membre d'équipage (CMC) : gratuit ; vaut admission temporaire sans passeport ni visa si l'équipage reste à l'aéroport ou en ville voisine et repart sur le même vol ou le suivant.</li>
+<li>Équipage de vol non régulier : admission temporaire s'il repart sur le premier vol de l'avion.</li>
+<li>Passagers en transit : 2 jours au plus en zone de transit.</li>
+<li>La responsabilité de l'exploitant sur les passagers cesse à leur admission dans l'État.</li>
+<li>Voyageur dispensé de visa : aucun autre document d'identité que le passeport.</li></ul>`,
+bank:[
+{q:"L'annexe OACI qui traite de la facilitation est :",c:["L'Annexe 9","L'Annexe 6","L'Annexe 15","L'Annexe 17"],why:"Annexe 17 : sûreté. Annexe 15 : AIS."},
+{q:"La déclaration générale est signée par :",c:["Le commandant de bord ou l'agent autorisé","Le commandant de bord uniquement","L'exploitant","N'importe quel membre d'équipage"],why:"La section sanitaire peut devoir être signée par un membre d'équipage si l'agent a signé."},
+{q:"Une déclaration orale du contenu des bagages est :",c:["Acceptable","Jamais acceptable","Acceptée pour l'équipage seulement","Acceptée pour les passagers seulement"],why:"Avec un contrôle aléatoire possible."},
+{q:"Pour un vol non régulier qui atterrit pour raison non commerciale, le plan de vol sert de préavis s'il est reçu au moins :",c:["2 h avant l'arrivée","1 h avant l'arrivée","4 h avant l'arrivée","12 h avant l'arrivée"],why:"Sur un aéroport international désigné."},
+{q:"Les documents d'entrée peuvent être remplis :",c:["À la main en capitales à l'encre ou crayon indélébile, à la machine ou en format électronique","Uniquement à la machine","Uniquement en format électronique","Au choix de l'État d'arrivée"],why:"Seule la lisibilité compte."},
+{q:"Nombre maximal d'exemplaires de la déclaration générale qu'un État peut exiger :",c:["3","2","4","1"],why:"Idem pour le manifeste de fret et la liste d'avitaillement."},
+{q:"Durée maximale de séjour d'un passager en zone de transit :",c:["2 jours","24 heures","7 jours","Illimitée"],why:"Sans formalités d'entrée."},
+{q:"Le certificat de membre d'équipage (CMC) permet :",c:["L'admission temporaire sans passeport ni visa sous conditions","De remplacer la licence de pilote","De voyager comme passager sans billet","D'entrer dans n'importe quel État sans limite de durée"],why:"Si l'équipage reste près de l'aéroport et repart sur le même vol ou le suivant."},
+{q:"La responsabilité de l'exploitant sur la garde des passagers cesse :",c:["Dès leur admission dans l'État","À la sortie de l'avion","À la sortie de l'aéroport","24 h après l'arrivée"],why:"Avant cela, l'exploitant les garde (en cas de refus d'entrée, il les réachemine)."},
+{q:"La liste d'avitaillement (stores list) contient :",c:["Les biens destinés aux passagers et à l'équipage et ceux nécessaires à l'exploitation, carburant compris","Les noms des passagers","Les numéros de lettres de transport aérien","Les bagages non accompagnés"],why:"Le manifeste de fret contient les n° de LTA et les colis."}
+]});
+
+/* ================= 24. Recherche et sauvetage (SAR) ================= */
+B.push({id:'010-24',title:'24 · Recherche et sauvetage',
+memo:`
+<h3>Phases d'urgence</h3>
+<dl>
+<dt>INCERFA</dt><dd>phase d'incertitude : doute sur la sécurité de l'aéronef</dd>
+<dt>ALERFA</dt><dd>phase d'alerte : inquiétude sur la sécurité</dd>
+<dt>DETRESFA</dt><dd>phase de détresse : quasi-certitude d'un danger grave et imminent</dd>
+</dl>
+<p>Les ATS préviennent immédiatement le RCC dès qu'une phase est déclenchée.</p>
+<h3>Organisation</h3>
+<ul><li>Service SAR assuré <b>24 h/24</b>, quelle que soit la nationalité de l'aéronef ou des survivants.</li>
+<li>Régions SAR sans chevauchement, calées autant que possible sur les FIR ; un <b>RCC</b> par région, des sous-centres si utile.</li>
+<li>Entrée immédiate des unités de sauvetage étrangères, sous conditions ; demande au RCC de l'État concerné, accusé de réception immédiat.</li></ul>
+<h3>Sur place</h3>
+<ul><li>Premier avion sur les lieux (non SAR) : son commandant dirige les autres avions jusqu'à l'arrivée du premier avion SAR ; s'il ne peut contacter le RCC ou les ATS, il passe la main d'un commun accord à un avion qui le peut.</li>
+<li>Guider un navire : tourner au moins une fois autour, couper sa route à basse hauteur devant lui en battant des ailes (ou gaz, ou pas d'hélice), puis partir dans la direction à suivre.</li>
+<li>Assistance plus nécessaire : couper son sillage derrière lui, à basse hauteur, en battant des ailes.</li>
+<li>Signal au sol compris : de jour, battement d'ailes ; de nuit, phares d'atterrissage (ou feux de navigation) allumés et éteints <b>deux fois</b>. Pas de signal = pas compris.</li></ul>
+<h3>Signaux sol-air</h3>
+<dl>
+<dt>Survivants</dt><dd><b>V</b> besoin d'assistance · <b>X</b> besoin d'assistance médicale · <b>N</b> non · <b>Y</b> oui · <b>flèche</b> nous partons dans cette direction</dd>
+<dt>Équipes de recherche</dt><dd><b>LLL</b> opération terminée · <b>LL</b> tout le monde retrouvé · <b>++</b> une partie retrouvée · <b>XX</b> impossible de continuer, retour · <b>NN</b> rien trouvé, on continue</dd>
+</dl>
+<h3>Colis largués (rubans)</h3>
+<p><b>Rouge</b> médical · <b>Bleu</b> vivres et eau · <b>Jaune</b> couvertures et vêtements · <b>Noir</b> matériel divers.</p>
+<h3>Fréquences</h3>
+<p>121,5 MHz (VHF) · 243 MHz (UHF) · 2182 kHz (maritime HF) · 406 MHz (balises de détresse, qui émettent aussi sur 121,5). Navires côtiers : VHF canal 16.</p>`,
+bank:[
+{q:"Le service SAR d'un État contractant est assuré :",c:["24 h sur 24","Pendant les heures d'ouverture de la FIR","Pendant les heures de vol commercial","Du lever au coucher du soleil"],why:"Et quelle que soit la nationalité de l'aéronef."},
+{q:"Signal sol-air des survivants « X » :",c:["Besoin d'assistance médicale","Besoin d'assistance","Non","Nous partons dans cette direction"],why:"V = besoin d'assistance."},
+{q:"Signal sol-air des survivants « V » :",c:["Besoin d'assistance","Besoin d'assistance médicale","Oui","Opération terminée"],why:"X = assistance médicale."},
+{q:"De nuit, pour indiquer qu'un signal au sol a été compris :",c:["Allumer et éteindre deux fois les phares d'atterrissage","Battre des ailes","Tourner en rond au-dessus","Passer au ras du sol"],why:"De jour : battement d'ailes. Faute de phares : feux de navigation."},
+{q:"Avion 1 arrive le premier mais ne peut joindre le RCC ; avion 2 le peut ; avion 3 (SAR) arrive en dernier. Qui dirige ?",c:["L'avion 1, puis l'avion 2 par accord mutuel, puis l'avion 3 à son arrivée","L'avion 1 jusqu'au bout","L'avion 3 seulement","L'avion 2 dès son arrivée, sans accord"],why:"Le premier sur place dirige jusqu'au premier avion SAR, avec passation possible à un avion qui communique."},
+{q:"Signal des équipes de recherche « LLL » :",c:["Opération terminée","Tout le personnel retrouvé","Rien trouvé, on continue","Retour à la base"],why:"LL = tout le monde retrouvé ; NN = rien trouvé."},
+{q:"La phase de détresse s'appelle :",c:["DETRESFA","ALERFA","INCERFA","MAYDAY"],why:"INCERFA incertitude, ALERFA alerte, DETRESFA détresse."},
+{q:"Un colis largué avec un ruban bleu contient :",c:["Des vivres et de l'eau","Du matériel médical","Des couvertures et vêtements","Du matériel divers"],why:"Rouge médical, jaune couvertures, noir divers."},
+{q:"Pour diriger un navire vers une détresse, l'avion :",c:["Tourne autour, coupe sa route devant lui à basse hauteur en battant des ailes, puis part dans la direction à suivre","Coupe son sillage derrière lui en battant des ailes","Lance des fusées rouges","Fait clignoter ses feux de navigation trois fois"],why:"Couper le sillage derrière = assistance plus nécessaire."},
+{q:"Fréquence de détresse maritime HF que veillent les navires :",c:["2182 kHz","121,5 MHz","243 MHz","406 MHz"],why:"En côtier : VHF FM canal 16."},
+{q:"Les régions SAR doivent :",c:["Ne pas se chevaucher et coïncider si possible avec les FIR","Se chevaucher pour assurer la redondance","Coïncider avec les frontières nationales","Être définies par l'OACI"],why:"Un RCC par région SAR."}
+]});
+
+/* ================= 25. Sûreté ================= */
+B.push({id:'010-25',title:'25 · Sûreté',
+memo:`
+<h3>Cadre</h3>
+<ul><li><b>Annexe 17</b> : sûreté (protection contre les actes d'intervention illicite).</li>
+<li>Objectif premier : la sécurité des passagers, équipages, personnel au sol et du public.</li>
+<li>Chaque État : programme national de sûreté de l'aviation civile, autorité désignée, comités de sûreté d'aéroport, copie à l'OACI. Exploitants : programme de sûreté écrit (vérifié aussi chez le partenaire en code share).</li></ul>
+<h3>Définitions</h3>
+<dl>
+<dt>Côté piste (airside)</dt><dd>aire de mouvement et zones à accès contrôlé</dd>
+<dt>Zone de sûreté à accès réglementé</dt><dd>partie du côté piste à risque prioritaire : salles d'embarquement après filtrage, tri bagages, fret, traiteur…</dd>
+<dt>Inspection-filtrage</dt><dd>détecter armes, explosifs, objets dangereux</dd>
+<dt>Bagage non identifié</dt><dd>non récupéré ni rattaché à un passager</dd>
+</dl>
+<h3>Mesures préventives</h3>
+<ul><li>Passagers filtrés jamais mélangés avec des non filtrés ; sinon nouveau filtrage avant l'embarquement.</li>
+<li>Bagage d'un passager absent : pas transporté, sauf s'il fait l'objet d'autres contrôles et est rangé à part.</li>
+<li>Personnes armées en service : autorisation spéciale ; le commandant connaît leur nombre et leurs places.</li>
+<li>Expulsés et personnes sous escorte : exploitant et commandant informés ; embarqués <b>avant</b> les autres passagers.</li>
+<li>Fret et courrier : filtrage, agents habilités et chargeurs connus, contrôle d'accès.</li>
+<li>Porte du poste : verrouillable, de l'intérieur seulement. À bord : liste de fouille anti-bombe et emplacement de moindre risque.</li></ul>
+<h3>Intervention illicite en vol</h3>
+<ul><li>Transpondeur <b>7500</b> ; prévenir les ATS si possible.</li>
+<li>Sinon : rester sur la route et au niveau assignés jusqu'à pouvoir prévenir ou être sous couverture radar.</li>
+<li>Si on doit quitter route ou niveau sans contact : diffuser sur 121,5, appliquer les procédures régionales ; à défaut, voler à un niveau décalé de <b>1000 ft au-dessus du FL290</b>, <b>500 ft en dessous</b>.</li>
+<li>L'État où l'avion se pose le retient au sol, sauf devoir supérieur de protéger des vies.</li>
+<li>Après l'acte : le commandant fait un rapport sans délai à l'autorité locale.</li></ul>`,
+bank:[
+{q:"L'annexe OACI consacrée à la sûreté est :",c:["L'Annexe 17","L'Annexe 9","L'Annexe 13","L'Annexe 2"],why:"Annexe 9 : facilitation ; Annexe 13 : enquêtes."},
+{q:"Objectif premier des États en matière de sûreté :",c:["La sécurité des passagers, de l'équipage, du personnel au sol et du public","La protection des aéronefs","La régularité des vols","La protection du fret"],why:"Avant les biens et la régularité."},
+{q:"Des passagers filtrés ont été mélangés à des personnes non filtrées. Il faut :",c:["Filtrer à nouveau passagers et bagages cabine avant l'embarquement","Informer le commandant de bord","Fouiller l'avion","Rien si le mélange a duré moins de 10 minutes"],why:"Aucun contact n'est permis après l'inspection-filtrage."},
+{q:"Les expulsés et personnes sous escorte embarquent :",c:["Avant les autres passagers","Après les autres passagers","En même temps que les autres","Au choix de l'escorte"],why:"Le commandant et l'exploitant sont informés."},
+{q:"Sans procédure régionale, un avion détourné qui quitte son niveau au-dessus du FL290 sans contact ATS vole à un niveau décalé de :",c:["1000 ft","500 ft","2000 ft","300 ft"],why:"500 ft en dessous du FL290."},
+{q:"La porte du poste de pilotage doit être verrouillable :",c:["De l'intérieur seulement","De l'extérieur seulement","Des deux côtés","Par le chef de cabine"],why:"Annexe 6."},
+{q:"Un avion victime d'une capture illicite se pose dans un État. Cet État :",c:["Le retient au sol, sauf si la protection de vies humaines impose son départ","Doit le laisser repartir immédiatement","Le renvoie vers l'État d'immatriculation","Le confisque"],why:"Avec consultation de l'État de l'exploitant si possible."},
+{q:"Le bagage d'un passager qui n'est pas à bord :",c:["N'est pas transporté, sauf contrôles supplémentaires et rangement à part","Est toujours transporté","Est détruit","Est transporté en cabine"],why:"Rapprochement passagers-bagages."},
+{q:"Le commandant de bord doit connaître, pour des agents armés à bord :",c:["Leur nombre et leurs places","Seulement leur présence","Le type de leurs armes","Leur nationalité"],why:"Leur transport nécessite une autorisation spéciale des États concernés."},
+{q:"Après un acte d'intervention illicite, le commandant :",c:["Fait un rapport sans délai à l'autorité locale désignée","Fait un rapport à l'OACI sous 10 jours","Informe uniquement l'exploitant","N'a aucune obligation de rapport"],why:"Annexe 6."}
+]});
+
+/* ================= 26. Enquêtes accidents et incidents ================= */
+B.push({id:'010-26',title:'26 · Enquêtes accidents',
+memo:`
+<h3>Cadre</h3>
+<ul><li><b>Annexe 13</b>. En Europe : règlement (UE) 996/2010 (qui a remplacé la directive 94/56 citée dans le manuel) ; comptes rendus d'événements : règlement 376/2014 (ex-directive 2003/42).</li>
+<li>Seul objectif : la <b>prévention</b> ; jamais d'attribution de faute ou de responsabilité.</li></ul>
+<h3>Accident</h3>
+<p>Entre l'embarquement d'une personne avec l'intention de voler et le débarquement de tous, si :</p>
+<ul><li>une personne est tuée ou <b>grièvement blessée</b> (à bord, par contact avec l'avion ou une pièce détachée, ou par le souffle des réacteurs) — sauf causes naturelles, blessures auto-infligées ou infligées par autrui, passagers clandestins ;</li>
+<li>ou l'aéronef subit des dommages qui altèrent sa résistance, ses performances ou son comportement et exigent une grosse réparation — sauf dommages limités au moteur, capots, hélices, saumons, antennes, pneus, freins, carénages, petites bosses ou perforations ;</li>
+<li>ou l'aéronef est disparu ou inaccessible.</li></ul>
+<h3>Définitions</h3>
+<dl>
+<dt>Incident</dt><dd>événement autre qu'un accident qui compromet ou pourrait compromettre la sécurité</dd>
+<dt>Incident grave</dt><dd>un accident a failli se produire ; ne diffère de l'accident que par le résultat (quasi-collision, CFIT évité de justesse, feu même éteint, oxygène de secours de l'équipage, incapacité d'un pilote, urgence carburant, sortie de piste…)</dd>
+<dt>Blessure grave</dt><dd>hospitalisation de plus de <b>48 h</b> commençant dans les 7 jours ; fracture (sauf doigts, orteils, nez) ; déchirure avec hémorragie grave ou lésion nerf/muscle/tendon ; organe interne ; brûlure 2e ou 3e degré ou plus de 5 % du corps ; exposition à des substances infectieuses ou des radiations</dd>
+</dl>
+<h3>Qui enquête</h3>
+<ul><li>L'<b>État d'occurrence</b> ouvre l'enquête. Hors de tout territoire, ou lieu inconnu : l'<b>État d'immatriculation</b>. Si l'État d'occurrence refuse : immatriculation ou exploitant.</li>
+<li>Représentés de droit : États d'immatriculation, de l'exploitant, de conception, de construction ; tout État ayant fourni information ou experts ; un État dont des ressortissants ont été tués ou blessés peut nommer un expert.</li>
+<li>OACI notifiée si masse maximale &gt; <b>2250 kg</b> ; rapport final à l'OACI si &gt; <b>5700 kg</b>.</li>
+<li>UE : organisme d'enquête permanent et indépendant ; rapport final publié si possible sous <b>12 mois</b>, avec recommandations de sécurité.</li></ul>`,
+bank:[
+{q:"Seul objectif d'une enquête accident :",c:["Prévenir les accidents et incidents futurs","Établir les responsabilités","Aider les procédures judiciaires","Déterminer les indemnisations"],why:"Jamais d'attribution de faute."},
+{q:"Qui ouvre l'enquête sur un accident survenu sur le territoire d'un État contractant ?",c:["L'État d'occurrence","L'État d'immatriculation","L'OACI","L'État de l'exploitant"],why:"L'État d'immatriculation enquête si l'accident a lieu hors de tout territoire."},
+{q:"Accident en haute mer, hors de tout territoire. L'enquête est ouverte par :",c:["L'État d'immatriculation","L'État le plus proche","L'OACI","L'État de construction"],why:"Idem si le lieu ne peut être déterminé."},
+{q:"Une blessure est grave si l'hospitalisation dure plus de :",c:["48 h, commençant dans les 7 jours","24 h, commençant dans les 48 h","72 h, commençant dans les 10 jours","7 jours"],why:"Ou fracture, brûlure 2e/3e degré, organe interne…"},
+{q:"Une fracture simple du nez lors d'un événement est :",c:["Exclue de la définition de blessure grave","Une blessure grave","Toujours un accident","Un incident grave"],why:"Doigts, orteils et nez sont exclus."},
+{q:"Différence entre un accident et un incident grave :",c:["Uniquement le résultat","La gravité de la faute","Le nombre de personnes à bord","La phase de vol"],why:"L'incident grave est un accident qui a failli se produire."},
+{q:"Dommages limités à l'hélice et aux saumons d'aile, sans blessé :",c:["Pas un accident au sens de l'Annexe 13","Un accident","Un incident grave dans tous les cas","Un acte d'intervention illicite"],why:"Hélices, saumons, antennes, pneus, freins, carénages sont exclus."},
+{q:"L'OACI est notifiée d'un accident si la masse maximale de l'aéronef dépasse :",c:["2250 kg","5700 kg","1000 kg","10 000 kg"],why:"Rapport final envoyé à l'OACI au-delà de 5700 kg."},
+{q:"Feu en cabine éteint par l'équipage, sans blessé ni dommage majeur :",c:["Un incident grave","Un accident","Un simple incident","Une irrégularité d'exploitation"],why:"Feu ou fumée, même éteint, figure dans les exemples d'incidents graves."},
+{q:"Sont représentés de droit à une enquête :",c:["Les États d'immatriculation, de l'exploitant, de conception et de construction","Seulement l'État d'immatriculation","Seulement l'État d'occurrence et l'OACI","Les assureurs"],why:"Plus les États ayant fourni information ou experts."},
+{q:"Un passager clandestin caché dans le train d'atterrissage est blessé. Au sens de l'Annexe 13 :",c:["Ce n'est pas un accident à ce titre","C'est un accident","C'est un incident grave","C'est un acte d'intervention illicite"],why:"Les blessures des clandestins cachés hors des zones passagers sont exclues."}
+]});
+
 LI.register({id:'010',code:'010',kind:'atpl',title:'Droit aérien',
  intro:"Air Law : conventions internationales, licences, règles de l'air, procédures, espaces, services ATS, aérodromes. Une fiche et des QCM par chapitre du manuel.",
  blocks:B});
