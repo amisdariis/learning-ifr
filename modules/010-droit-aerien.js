@@ -678,6 +678,273 @@ bank:[
 {q:"Sur une carte, « 2000 (1485) » signifie :",c:["2000 ft d'altitude, soit 1485 ft de hauteur","2000 ft de hauteur, 1485 ft d'altitude","Un niveau de vol 20 et une hauteur de 1485 ft","2000 m et 1485 ft"],why:"Altitude en gras, hauteur entre parenthèses."}
 ]});
 
+/* ================= 12. Pistes parallèles ================= */
+B.push({id:'010-12',title:'12 · Pistes parallèles',
+memo:`
+<h3>Les 4 modes</h3>
+<dl>
+<dt>Mode 1</dt><dd>approches parallèles <b>indépendantes</b> : pas de séparation radar entre les deux axes</dd>
+<dt>Mode 2</dt><dd>approches parallèles <b>dépendantes</b> : séparation radar appliquée entre les axes</dd>
+<dt>Mode 3</dt><dd>départs parallèles indépendants : routes divergeant d'au moins <b>15°</b> dès le décollage ; identification radar à 1 NM du DER</dd>
+<dt>Mode 4</dt><dd>exploitation séparée : une piste pour les arrivées, une pour les départs</dd>
+<dt>Semi-mixte</dt><dd>combinaison des modes</dd>
+</dl>
+<h3>Distances entre axes</h3>
+<dl>
+<dt>Mode 1</dt><dd><b>1035 m</b></dd>
+<dt>Mode 2</dt><dd><b>915 m</b></dd>
+<dt>Modes 3 et 4</dt><dd><b>760 m</b> (en dessous : traiter comme une seule piste pour la turbulence de sillage)</dd>
+<dt>Seuils décalés</dt><dd>30 m de moins (ou de plus) par 150 m de décalage</dd>
+</dl>
+<h3>Conditions</h3>
+<ul><li>Radar obligatoire quelle que soit la météo, contrôleurs et fréquences dédiés ; sans radar, retour à une seule piste.</li>
+<li>Approches directes uniquement, pas d'inversion.</li>
+<li>Interception du localizer à <b>30°</b> au plus, avec 1 NM en palier avant l'interception, et 2 NM sur le localizer avant le glide.</li>
+<li>Séparation verticale de <b>1000 ft</b> (côté haut / côté bas) ou radar de 5 NM jusqu'à l'établissement sur le localizer.</li>
+<li>Approches interrompues divergeant d'au moins <b>30°</b>.</li>
+<li>NOZ : zone d'évolution normale autour de chaque axe. NTZ : couloir central d'au moins <b>610 m</b> ; si un avion y entre, le contrôleur dégage immédiatement celui d'à côté.</li></ul>`,
+bank:[
+{q:"Distance minimale entre axes de pistes pour des approches parallèles indépendantes (mode 1) :",c:["1035 m","915 m","760 m","610 m"],why:"Mode 1 : 1035 m ; mode 2 : 915 m ; modes 3 et 4 : 760 m."},
+{q:"Distance minimale entre axes pour des approches parallèles dépendantes (mode 2) :",c:["915 m","1035 m","760 m","1310 m"],why:"915 m."},
+{q:"Dans le mode 4 (exploitation séparée) :",c:["Une piste sert aux arrivées, l'autre aux départs","Les deux pistes servent aux arrivées indépendantes","Les deux pistes servent aux départs","Les pistes sont exploitées comme une seule"],why:"C'est le mode de Londres-Heathrow."},
+{q:"En approches parallèles, les trajectoires d'approche interrompue doivent diverger d'au moins :",c:["30°","15°","45°","20°"],why:"Les routes de départ divergent de 15° (mode 3)."},
+{q:"Angle maximal d'interception du localizer en approches parallèles :",c:["30°","45°","20°","15°"],why:"Avec au moins 1 NM en palier avant l'interception."},
+{q:"Largeur minimale de la zone interdite (NTZ) entre deux axes d'approche en mode 1 :",c:["610 m","510 m","710 m","1035 m"],why:"610 m, visible sur l'écran radar."},
+{q:"En mode 1, la séparation verticale à assurer jusqu'à l'établissement sur le localizer est de :",c:["300 m (1000 ft)","150 m (500 ft)","200 m","600 m (2000 ft)"],why:"Un côté haut et un côté bas séparés de 1000 ft."},
+{q:"Sans radar, les approches parallèles :",c:["Sont suspendues : on revient à une seule piste","Continuent si la météo est VMC","Continuent en mode 2","Continuent avec 2000 ft de séparation"],why:"Le radar est obligatoire dans tous les modes."},
+{q:"En départs parallèles indépendants (mode 3), les routes divergent dès le décollage d'au moins :",c:["15°","30°","45°","10°"],why:"Identification radar au plus tard à 1 NM du DER."}
+]});
+
+/* ================= 13. SSR et ACAS ================= */
+B.push({id:'010-13',title:'13 · Transpondeur et ACAS',
+memo:`
+<h3>Transpondeur (SSR)</h3>
+<ul><li>Utilisé <b>en permanence</b> en vol s'il est installé et en état, avec ou sans service ATC.</li>
+<li>Codes à 4 chiffres de 0 à 7 (4096 codes) : 8 ou 9 n'existent pas.</li>
+<li>Collationner le <b>mode et le code</b> : « Squawking Alpha 2161 ».</li>
+<li>« Ident » uniquement à la demande du contrôleur.</li>
+<li>Pour changer de code : passer d'abord en STBY.</li>
+<li>Si l'avion est déjà identifié et qu'une urgence survient, garder le code attribué.</li></ul>
+<h3>Codes réservés</h3>
+<dl><dt>7700</dt><dd>urgence</dd><dt>7600</dt><dd>panne radio</dd><dt>7500</dt><dd>intervention illicite</dd>
+<dt>7000</dt><dd>visibilité, sans service radar</dd><dt>2000</dt><dd>sans instruction ATC (ex. entrée depuis l'océanique)</dd><dt>0000</dt><dd>transpondeur défaillant</dd></dl>
+<h3>Mode C</h3>
+<ul><li>Altitude codée par rapport à 1013 hPa ; toujours sélectionné.</li>
+<li>Valide si à ± <b>300 ft</b> du niveau annoncé (beaucoup d'États : ± 200 ft).</li>
+<li>Niveau quitté : plus de 300 ft d'écart ; niveau atteint : à moins de 300 ft.</li></ul>
+<h3>Panne avant le départ</h3>
+<ul><li>Prévenir l'ATS, si possible avant le dépôt du plan de vol, et inscrire « N » en case 10.</li>
+<li>Demander une dérogation si l'emport est obligatoire ; l'ATS peut imposer d'aller réparer sur l'aérodrome convenable le plus proche.</li></ul>
+<h3>ACAS (TCAS)</h3>
+<ul><li>TA (traffic advisory) : on ne manœuvre <b>pas</b> sur un TA seul.</li>
+<li>RA (resolution advisory) : on suit <b>immédiatement</b>, même contre une instruction ATC, sauf danger.</li>
+<li>Priorité aux alarmes de décrochage, de cisaillement de vent et au GPWS.</li>
+<li>Prévenir l'ATC dès que possible du RA et de l'écart, puis du retour à la clairance.</li>
+<li>Un RA ne peut être ignoré que si le conflit est identifié visuellement et jugé sans risque (ATC prévenu).</li>
+<li>Obligatoire en espace RVSM.</li></ul>`,
+bank:[
+{q:"Pour accuser réception d'une instruction transpondeur, le pilote collationne :",c:["Le mode et le code","Le code seulement","« Roger »","« Wilco »"],why:"« Squawking Alpha 2161 »."},
+{q:"Un transpondeur en état de marche doit être utilisé :",c:["En permanence en vol, dans ou hors zone radar","Seulement en espace contrôlé","Seulement sur instruction ATC","Seulement en zone radar"],why:"Sauf instruction contraire de l'ATC."},
+{q:"Lequel de ces codes est impossible ?",c:["A5678","A5555","A2345","A7777"],why:"Chiffres de 0 à 7 : le 8 n'existe pas."},
+{q:"Un avion déjà identifié par son code radar a une urgence. Le pilote :",c:["Garde le code attribué","Affiche immédiatement 7700","Affiche 7600","Affiche 7500"],why:"Le contrôleur le connaît déjà ; 7700 sert surtout sans code attribué."},
+{q:"Une information de mode C est considérée comme exacte si elle est à moins de :",c:["300 ft du niveau annoncé","100 ft","200 ft","500 ft"],why:"OACI : ± 300 ft. Beaucoup d'États appliquent ± 200 ft."},
+{q:"Le transpondeur tombe en panne avant le départ et ne peut être réparé. Le pilote :",c:["Prévient l'ATS et inscrit N en case 10 du plan de vol","Ne peut pas partir","Part en VFR uniquement","Affiche 0000 et part normalement"],why:"L'ATS fera son possible pour que le vol continue."},
+{q:"Sur un avis de trafic (TA) de l'ACAS, le pilote :",c:["Cherche le trafic mais ne manœuvre pas","Monte immédiatement","Suit les instructions de l'ACAS","Prévient l'ATC et descend"],why:"Le TA prépare à un éventuel RA."},
+{q:"Un RA de l'ACAS contredit une instruction de l'ATC. Le pilote :",c:["Suit le RA et prévient l'ATC dès que possible","Suit l'instruction ATC","Demande confirmation à l'ATC avant d'agir","Ignore le RA s'il est en espace contrôlé"],why:"Le RA est prioritaire, sauf alarme décrochage, cisaillement ou GPWS."},
+{q:"Quelle alarme est prioritaire sur un RA de l'ACAS ?",c:["L'alarme GPWS","L'alarme de trafic TA","Une instruction ATC","Aucune"],why:"Décrochage, cisaillement de vent et GPWS passent avant l'ACAS."},
+{q:"Le pilote peut ignorer un RA :",c:["S'il voit le trafic en cause et juge qu'aucun écart n'est nécessaire","Si l'ATC l'y autorise","S'il est en espace de classe A","Jamais"],why:"Il doit quand même prévenir l'ATC."}
+]});
+
+/* ================= 14. Espaces aériens ================= */
+B.push({id:'010-14',title:'14 · Espaces aériens',
+memo:`
+<h3>Découpage</h3>
+<dl>
+<dt>FIR</dt><dd>unité de base : service d'information de vol (FIS) et d'alerte</dd>
+<dt>UIR</dt><dd>partie haute ; en Europe à partir du FL195 (FL180 aux États-Unis) ; limite inférieure = niveau VFR ; règles pas forcément identiques à celles du dessous</dd>
+<dt>FIR « ouverte »</dt><dd>hors CTA et CTR : FIS et alerte seulement</dd>
+<dt>Océanique (OCA)</dt><dd>au-dessus du FL55 sur les océans</dd>
+<dt>Zones P, R, D</dt><dd>indicatif pays + lettre + numéro 001–999 (ex. EG D001)</dd>
+</dl>
+<h3>Espaces contrôlés</h3>
+<dl>
+<dt>Fonction</dt><dd>contrôler les vols <b>IFR</b></dd>
+<dt>CTR</dt><dd>depuis la surface ; au moins <b>5 NM</b> du centre de l'aérodrome côté approches ; jusqu'à la base de la CTA si elle est dessous</dd>
+<dt>CTA</dt><dd>base à au moins <b>200 m (700 ft)</b> sol ; limite supérieure en niveau VFR</dd>
+<dt>Limite haute</dt><dd>en général FL660</dd>
+<dt>Classe E</dt><dd>ne peut pas servir de CTR</dd>
+</dl>
+<h3>Classes A à G</h3>
+<dl>
+<dt>A</dt><dd>IFR seulement ; tous séparés</dd>
+<dt>B</dt><dd>IFR et VFR ; <b>tous séparés de tous</b></dd>
+<dt>C</dt><dd>IFR séparé de tous ; VFR séparé des IFR, info trafic sur les VFR</dd>
+<dt>D</dt><dd>IFR séparé des IFR, info sur les VFR ; VFR : info sur tous</dd>
+<dt>E</dt><dd>IFR séparé des IFR ; VFR sans clairance ni radio obligatoires</dd>
+<dt>F</dt><dd>service consultatif aux IFR participants ; FIS aux VFR</dd>
+<dt>G</dt><dd>FIS uniquement</dd>
+<dt>250 kt IAS sous FL100</dt><dd>VFR en C ; tous les vols en D, E, F, G ; pas de limite en A et B</dd>
+<dt>Sans radio</dt><dd>VFR possible en E, F, G</dd>
+<dt>FIS (risques de collision)</dt><dd>C à G</dd>
+<dt>SVFR</dt><dd>dans toute classe pouvant comporter une CTR</dd>
+</dl>
+<h3>RNP et routes</h3>
+<ul><li>RNP X : position à moins de X NM pendant <b>95 %</b> du temps ; fixée par l'<b>État</b> sur la base d'accords régionaux (RAN).</li>
+<li>Exemple NAT : RNP 20 → routes espacées de 60 NM.</li>
+<li>Préfixes : U route supérieure, S supersonique, K hélicoptère basse altitude.</li>
+<li>Suffixes : F consultatif, G FIS, Y RNP 1 ≥ FL200 (rayon 22,5 NM), Z RNP 1 ≤ FL190 (rayon 15 NM).</li></ul>`,
+bank:[
+{q:"Dans quelle classe tous les vols sont-ils séparés entre eux, VFR compris ?",c:["B","A","C","D"],why:"En A, VFR interdit. En B, IFR et VFR tous séparés."},
+{q:"En classe C, sont séparés :",c:["Les IFR de tous les vols, et les VFR des IFR","Tous les vols entre eux","Les IFR entre eux seulement","Les IFR des IFR et des VFR, les VFR des VFR"],why:"Les VFR reçoivent une information de trafic sur les autres VFR."},
+{q:"Classe où les IFR sont séparés des IFR et informés des VFR, et où les VFR sont informés de tous les vols :",c:["D","C","E","B"],why:"Classe D."},
+{q:"Limitation de vitesse sous le FL100 en classe B :",c:["Aucune","250 kt IAS pour tous","250 kt IAS pour les VFR","200 kt IAS"],why:"Pas de limite en A et B. En C, 250 kt pour les VFR ; de D à G, pour tous."},
+{q:"Limitation de vitesse sous le FL100 en classe E :",c:["250 kt IAS pour les IFR et les VFR","250 kt IAS pour les VFR seulement","250 kt TAS","Aucune"],why:"Classes D à G : tous les vols."},
+{q:"Un vol VFR sans radio est possible dans les classes :",c:["E, F et G","D, E, F et G","F et G uniquement","G uniquement"],why:"Radio obligatoire de A à D."},
+{q:"En classe E, un vol VFR :",c:["N'a besoin ni de clairance ni de radio","A besoin d'une clairance et de la radio","A besoin d'une clairance seulement","A besoin de la radio seulement"],why:"Les IFR y sont contrôlés, pas les VFR."},
+{q:"Une CTR s'étend, côté approches, à au moins :",c:["5 NM du centre de l'aérodrome","10 NM","15 NM","20 NM"],why:"5 NM du point de référence de l'aérodrome."},
+{q:"La base d'une CTA est au moins à :",c:["200 m (700 ft) au-dessus du sol ou de l'eau","150 m","300 m","500 ft"],why:"700 ft sol."},
+{q:"La limite inférieure d'une UIR est :",c:["Un niveau de vol VFR","Un niveau de vol IFR","Le FL245","Non spécifiée"],why:"En Europe, le FL195."},
+{q:"Fonction principale des CTR et des CTA :",c:["Contrôler les vols IFR","Contrôler tous les vols près des aérodromes","Fournir le FIS","Séparer les VFR"],why:"Les VFR y reçoivent un service selon la classe."},
+{q:"Classe où les IFR participants reçoivent un service consultatif et les VFR le FIS :",c:["F","E","G","D"],why:"Espace consultatif, en principe temporaire."},
+{q:"L'information sur les risques de collision (FIS) est fournie dans les classes :",c:["C à G","A à G","F et G","A à E"],why:"En A et B, la séparation est assurée par l'ATC."},
+{q:"RNP 4 signifie que l'avion est à moins de 4 NM de sa position prévue pendant :",c:["95 % du temps","99 % du temps","90 % du temps","100 % du temps"],why:"Valeur de confinement de 95 %."},
+{q:"Qui fixe la RNP d'un espace ?",c:["L'État, sur la base d'accords régionaux","L'OACI seule","L'ATC","L'exploitant"],why:"Regional Air Navigation agreements."},
+{q:"Une route RNP 1 avec le suffixe Z (FL190 et dessous) impose des virages de 30 à 90° sur un arc de rayon :",c:["15 NM","22,5 NM","10 NM","30 NM"],why:"Y : FL200 et au-dessus, 22,5 NM."},
+{q:"Une zone dangereuse est désignée par :",c:["L'indicatif du pays, la lettre D et un numéro","La lettre D et un numéro","L'indicatif du pays et un numéro","Un nom et une altitude"],why:"Exemple : EG D001."}
+]});
+
+/* ================= 15. Services de la circulation aérienne ================= */
+B.push({id:'010-15',title:'15 · Services ATS',
+memo:`
+<h3>Cadre</h3>
+<dl>
+<dt>Annexe 11</dt><dd>SARPs des services ATS ; détails dans le <b>Doc 4444</b> (PANS-ATM)</dd>
+<dt>Objectifs</dt><dd>prévenir les collisions en vol et sur l'aire de manœuvre, ordonner le trafic, informer, alerter</dd>
+<dt>3 services</dt><dd>contrôle (ATC), information de vol (FIS), alerte</dd>
+<dt>Contrôle</dt><dd>régional (CTA, ACC), d'approche (CTR), d'aérodrome (tour)</dd>
+<dt>ATSU</dt><dd>unités de contrôle (ATCU) et centres d'information de vol (FIC)</dd>
+<dt>ACAS</dt><dd>n'est pas pris en compte pour décider du niveau de service</dd>
+</dl>
+<h3>Clairances</h3>
+<ul><li>Servent uniquement à accélérer et séparer le trafic connu. Elles ne dégagent pas le pilote de sa responsabilité (relief, règles de l'air) ; en guidage radar, le contrôleur assure la marge d'obstacles.</li>
+<li>Contenu : identification, limite de clairance, route, niveau, autres instructions (SID/STAR, fréquences, expiration).</li>
+<li>Clairance de route : délivrée par l'ACC de la FIR de départ, coordonnée au moins avec la FIR suivante.</li>
+<li><b>À collationner</b> : clairances de route ; tout ce qui touche la piste (atterrir, décoller, traverser, entrer, remonter, attendre avant) ; piste en service, calages, codes transpondeur, niveaux, caps, vitesses, niveau de transition.</li>
+<li>QNH donné : au roulage ; à la première clairance sous le niveau de transition ; dans la clairance d'approche et d'entrée en circuit.</li>
+<li>Horloges ATS à ± 30 s de l'UTC ; heure arrondie à la minute la plus proche.</li></ul>
+<h3>Aérodrome</h3>
+<ul><li>Opérations par faible visibilité : visibilité au sol &lt; 800 m ; protection des zones sensibles ILS en CAT II/III (&lt; 550 m).</li>
+<li>Véhicules : cèdent aux aéronefs qui atterrissent, roulent ou décollent ; cèdent aux véhicules qui remorquent un avion ; les véhicules d'urgence sont prioritaires.</li></ul>
+<h3>FIS et ATIS</h3>
+<ul><li>FIS fourni à tous les aéronefs concernés : ceux sous contrôle et ceux connus des services ATS. Les AFIS (« information ») ne font pas de contrôle.</li>
+<li>Contenu : SIGMET, AIRMET (vols à basse altitude), volcans, nuages toxiques, aides radio, aérodromes, ballons libres ; risques de collision en classes C à G.</li>
+<li>ATIS : fréquence VHF dédiée ou voie d'un VOR, <b>jamais</b> d'un ILS ; 30 s maximum ; mise à jour à tout changement significatif ; accuser réception de la lettre au premier contact.</li>
+<li>Nuages dans l'ATIS : base sous 5000 ft ou sous la MSA la plus haute, ou présence de CB.</li></ul>
+<h3>Service d'alerte</h3>
+<dl>
+<dt>Bénéficiaires</dt><dd>vols contrôlés ; autant que possible vols avec plan de vol ou connus ; vols sous intervention illicite</dd>
+<dt>INCERFA (incertitude)</dt><dd>pas de nouvelles <b>30 min</b> après un contact prévu, ou pas arrivé 30 min après l'ETA</dd>
+<dt>ALERFA (alerte)</dt><dd>échec des recherches de contact ; pas atterri <b>5 min</b> après l'autorisation d'atterrir ; capacités dégradées ; intervention illicite</dd>
+<dt>DETRESFA (détresse)</dt><dd>détresse probable ; carburant épuisé ; atterrissage forcé probable ou effectué</dd>
+<dt>Qui déclenche</dt><dd>FIC ou ATCU, qui transmettent au RCC</dd>
+</dl>
+<h3>Divers</h3>
+<ul><li>Réglage de vitesse : par 10 kt IAS sous le FL250, M 0,01 au-dessus ; ± 20 kt en approche ; aucun réglage à moins de 4 NM du seuil.</li>
+<li>AIREP SPECIAL : turbulence forte, givrage fort, onde orographique forte, orages, tempête de sable, cendres volcaniques.</li>
+<li>Un aéronef en urgence (y compris intervention illicite) est prioritaire.</li></ul>`,
+bank:[
+{q:"Les trois services de la circulation aérienne sont :",c:["Contrôle, information de vol et alerte","Régional, approche et aérodrome","Radar, procédural et information","Contrôle, recherche et sauvetage, information"],why:"Le contrôle se divise lui-même en régional, approche et aérodrome."},
+{q:"Le service de contrôle comprend :",c:["Le contrôle régional, d'approche et d'aérodrome","Le radar, le procédural et le FIS","Le FIS et l'alerte","Le contrôle sol et le contrôle tour"],why:"Area, Approach, Aerodrome."},
+{q:"La phase d'incertitude (INCERFA) est déclarée quand aucune nouvelle n'est reçue :",c:["30 min après l'heure prévue d'un contact","5 min après l'autorisation d'atterrir","15 min après l'ETA","1 h après le départ"],why:"Ou 30 min après l'ETA à destination."},
+{q:"Un avion autorisé à atterrir ne s'est pas posé 5 min plus tard et ne répond plus. Phase déclarée :",c:["ALERFA","INCERFA","DETRESFA","Aucune"],why:"5 min après l'autorisation d'atterrir : alerte."},
+{q:"Le carburant à bord est considéré comme épuisé. Phase déclarée :",c:["DETRESFA","ALERFA","INCERFA","Aucune, sauf message de l'équipage"],why:"Détresse."},
+{q:"Un avion fait l'objet d'une intervention illicite. Phase déclarée au minimum :",c:["ALERFA","INCERFA","DETRESFA","Aucune"],why:"Intervention illicite connue : phase d'alerte."},
+{q:"La phase d'alerte est déclenchée par :",c:["Le FIC ou l'organisme de contrôle concerné","Le RCC","L'exploitant","L'État d'immatriculation"],why:"Ils transmettent ensuite au centre de coordination de sauvetage."},
+{q:"L'ATIS vocal peut être diffusé :",c:["Sur une fréquence VHF dédiée ou sur la voie d'un VOR","Sur la fréquence d'un ILS","Uniquement sur la fréquence tour","Sur une fréquence HF"],why:"Jamais sur un ILS."},
+{q:"Un message ATIS est mis à jour :",c:["Dès qu'un changement significatif survient","Toutes les 30 minutes","Toutes les heures","Uniquement au changement de piste"],why:"Chaque version a une lettre."},
+{q:"Dans l'ATIS, la couverture nuageuse est donnée si la base est sous :",c:["5000 ft ou la MSA la plus haute (la plus élevée des deux), ou s'il y a des CB","1500 ft","3000 ft","10 000 ft"],why:"Ou en présence de cumulonimbus."},
+{q:"Le pilote doit collationner :",c:["Les instructions de niveau, de cap, de vitesse et les codes transpondeur","Uniquement les clairances de décollage et d'atterrissage","Uniquement les clairances de route","Les informations de trafic"],why:"Plus les clairances de route, de piste, les calages et le niveau de transition."},
+{q:"Le contrôle de vitesse ne s'applique plus à moins de :",c:["4 NM du seuil","2 NM du seuil","8 NM du seuil","10 NM du seuil"],why:"Et en approche, les changements se limitent à ± 20 kt IAS."},
+{q:"Sous le FL250, les réglages de vitesse se font par multiples de :",c:["10 kt IAS","5 kt IAS","M 0,01","20 kt IAS"],why:"M 0,01 au FL250 et au-dessus."},
+{q:"Une AIREP SPECIAL est obligatoire en cas de :",c:["Turbulence forte","Turbulence modérée","Givrage léger","Vent fort en croisière"],why:"Aussi givrage fort, onde forte, orages, tempête de sable, cendres."},
+{q:"Sur l'aire de manœuvre, un véhicule :",c:["Cède le passage aux véhicules qui remorquent un avion","A priorité sur les avions qui roulent","A priorité sur les véhicules qui remorquent","Ne suit que les instructions de son responsable"],why:"Et cède aux avions qui atterrissent, roulent ou décollent."},
+{q:"Une clairance ATC dégage-t-elle le pilote de sa responsabilité vis-à-vis du relief ?",c:["Non, sauf en guidage radar où le contrôleur assure la marge","Oui, toujours","Oui, en espace contrôlé","Non, jamais, même en guidage radar"],why:"En guidage radar, le contrôleur donne des clairances qui respectent la marge d'obstacles."}
+]});
+
+/* ================= 16. Séparation ================= */
+B.push({id:'010-16',title:'16 · Séparation',
+memo:`
+<h3>Qui est séparé</h3>
+<ul><li>Tous les vols en classes A et B ; IFR entre eux en C, D, E ; IFR et VFR en C ; IFR et VFR spéciaux ; VFR spéciaux entre eux si l'autorité le prévoit.</li>
+<li>Types : vertical, horizontal (latéral, longitudinal), <b>composite</b> (moitié de chaque).</li>
+<li>Trafic essentiel : vols contrôlés qui devraient être séparés mais ne le sont pas → information de trafic essentiel.</li>
+<li>Séparation propre en VMC : classes D et E, <b>de jour</b>, sous 10 000 ft, à la demande du pilote, avec accord de l'autre et de l'ATC.</li></ul>
+<h3>Verticale</h3>
+<dl>
+<dt>Hors RVSM</dt><dd>1000 ft sous FL290, 2000 ft au-dessus</dd>
+<dt>RVSM</dt><dd>1000 ft du FL290 au FL410 inclus, 2000 ft au-dessus</dd>
+<dt>Niveau libéré</dt><dd>réattribuable dès le compte rendu de départ (sauf turbulence forte ou croisière ascendante)</dd>
+<dt>Priorité</dt><dd>l'avion déjà au niveau ; à niveau égal, celui de devant</dd>
+</dl>
+<h3>Latérale (à 15 NM du point commun)</h3>
+<dl><dt>VOR</dt><dd>15° de divergence</dd><dt>NDB</dt><dd>30°</dd><dt>Estime (DR)</dt><dd>45°</dd></dl>
+<h3>Longitudinale en temps, même niveau</h3>
+<dl>
+<dt>Même route</dt><dd><b>15 min</b> ; 10 min avec aides permettant un suivi fréquent ; 5 min si le premier est plus rapide de 20 kt (même point de départ ou de compte rendu) ; 3 min s'il l'est de 40 kt</dd>
+<dt>Routes croisées</dt><dd>15 min ; 10 min avec suivi fréquent</dd>
+<dt>Montée/descente même route</dt><dd>15 min ; 10 min ; 5 min si le changement commence dans les 10 min après le passage de l'autre sur un point précis</dd>
+<dt>Routes opposées</dt><dd>séparation verticale 10 min avant et après le croisement estimé</dd>
+<dt>Définitions</dt><dd>même route : écart &lt; 45° ; opposées : 135° à 225° ; croisées : entre les deux</dd>
+</dl>
+<h3>Distance</h3>
+<dl>
+<dt>DME, même niveau</dt><dd><b>20 NM</b> ; 10 NM si le premier est plus rapide de 20 kt</dd>
+<dt>DME, montée/descente</dt><dd>10 NM</dd>
+<dt>Technique du Mach</dt><dd>10 min ; puis 9, 8, 7, 6, 5 min pour un écart de M 0,02 à 0,06 en faveur du premier</dd>
+<dt>RNAV</dt><dd>80 NM (150 km) au lieu de 10 min</dd>
+<dt>RNP 20 / RNP 10</dt><dd>80 NM / 50 NM</dd>
+</dl>
+<h3>Radar</h3>
+<dl><dt>Standard</dt><dd><b>5 NM</b></dd><dt>Réduit</dt><dd>3 NM selon le radar</dd><dt>Même localizer, à moins de 10 NM du seuil</dt><dd><b>2,5 NM</b></dd><dt>Approches parallèles dépendantes</dt><dd>2 NM entre localizers voisins</dd></dl>
+<h3>Turbulence de sillage</h3>
+<dl>
+<dt>Catégories (MTOM)</dt><dd>Heavy ≥ 136 000 kg ; Medium entre 7000 et 136 000 kg ; Light ≤ 7000 kg</dd>
+<dt>Annonce</dt><dd>suffixe « heavy » au premier contact</dd>
+<dt>Arrivées chronométrées</dt><dd>medium derrière heavy 2 min ; light derrière medium ou heavy 3 min</dd>
+<dt>Départs</dt><dd>2 min (même piste, parallèles à moins de 760 m, trajectoires qui se croisent) ; 3 min si décollage d'une intersection</dd>
+<dt>Radar</dt><dd>H-H 4 NM ; H-M 5 NM ; H-L 6 NM ; M-L 5 NM</dd>
+<dt>Zone touchée</dt><dd>au niveau de l'avion et jusqu'à 1000 ft en dessous</dd>
+</dl>
+<h3>Aérodrome</h3>
+<ul><li>Départs IFR : 5 min ; 2 min si le premier est plus rapide de 40 kt ; 1 min si les routes divergent de 45° ou plus.</li>
+<li>Arrivée en approche directe : un départ peut décoller dans n'importe quelle direction jusqu'à <b>5 min</b> avant l'arrivée au-dessus de la piste ; à 45° de l'inverse de l'approche jusqu'à 3 min avant.</li>
+<li>Approche à vue IFR : références visuelles du sol et plafond au moins égal à l'altitude d'approche initiale.</li>
+<li>EAT donnée à l'entrée en attente ; « no delay expected » si l'attente doit durer moins de 20 min ; révisée par tranches de 5 min.</li>
+<li>Priorité dans l'empilement : urgence (MAYDAY, PAN PAN), vols sanitaires (PAN PAN MEDICAL), recherche et sauvetage.</li></ul>`,
+bank:[
+{q:"Les types de séparation appliqués par l'ATC sont :",c:["Verticale, horizontale et composite","Verticale, latérale et chronométrée","Horizontale, longitudinale et chronométrée","Verticale, radar et procédurale"],why:"L'horizontale se divise en latérale et longitudinale."},
+{q:"Séparation verticale minimale au-dessus du FL290 hors espace RVSM :",c:["2000 ft","1000 ft","500 ft","4000 ft"],why:"RVSM : 1000 ft jusqu'au FL410."},
+{q:"Séparation latérale entre deux avions sur le même VOR : divergence à 15 NM du VOR de :",c:["15°","30°","45°","60°"],why:"VOR 15°, NDB 30°, estime 45°."},
+{q:"Séparation latérale avec le même NDB :",c:["30° à 15 NM ou plus","15° à 15 NM","45° à 15 NM","30° à 10 NM"],why:"NDB : 30°."},
+{q:"Séparation longitudinale de base, même route et même niveau, sans aide permettant un suivi fréquent :",c:["15 min","10 min","5 min","20 min"],why:"10 min si les aides permettent un suivi fréquent de la position et de la vitesse."},
+{q:"Même niveau, aides permettant un suivi fréquent, l'avion de tête plus rapide de 40 kt :",c:["3 min","5 min","10 min","2 min"],why:"5 min avec 20 kt, 3 min avec 40 kt."},
+{q:"Séparation longitudinale par DME, même route et même niveau :",c:["20 NM","10 NM","5 NM","15 NM"],why:"10 NM si l'avion de tête est plus rapide de 20 kt."},
+{q:"Technique du nombre de Mach : l'avion de tête vole M 0,04 plus vite. Séparation :",c:["7 min","10 min","8 min","5 min"],why:"10 min à égalité ; 9, 8, 7, 6, 5 min pour M 0,02 à 0,06."},
+{q:"Séparation longitudinale RNAV remplaçant les 10 min de la technique du Mach :",c:["80 NM","50 NM","60 NM","20 NM"],why:"150 km (80 NM)."},
+{q:"Séparation radar standard :",c:["5 NM","3 NM","2,5 NM","10 NM"],why:"Réductible à 3 NM selon les capacités du radar."},
+{q:"Séparation radar réduite entre deux avions établis sur le même localizer à moins de 10 NM du seuil :",c:["2,5 NM","2 NM","3 NM","5 NM"],why:"2 NM entre localizers voisins en approches dépendantes."},
+{q:"Un avion de 140 000 kg de MTOM est de catégorie de sillage :",c:["Heavy","Medium","Light","Super"],why:"Heavy à partir de 136 000 kg."},
+{q:"Arrivées chronométrées : un medium derrière un heavy doit être espacé de :",c:["2 min","3 min","4 min","1 min"],why:"Light derrière medium ou heavy : 3 min."},
+{q:"Séparation radar de sillage : light derrière heavy :",c:["6 NM","5 NM","4 NM","3 NM"],why:"H-H 4, H-M 5, H-L 6, M-L 5 NM."},
+{q:"Un light décolle d'une intersection derrière un heavy sur la même piste. Séparation :",c:["3 min","2 min","1 min","4 min"],why:"2 min depuis le début de piste, 3 min depuis une intersection."},
+{q:"Séparation propre en VMC pour monter à travers le niveau d'un autre vol :",c:["En classes D et E, de jour, sous 10 000 ft, à la demande du pilote et avec l'accord de l'ATC","De jour comme de nuit, sur demande","Interdite en espace contrôlé","Sur simple décision du pilote"],why:"Avec aussi l'accord de l'autre pilote et des instructions en cas de perte des VMC."},
+{q:"Le trafic essentiel est :",c:["Un trafic contrôlé qui devrait être séparé mais ne l'est pas","Un vol prioritaire (sanitaire, VIP)","Tout trafic conflictuel","Un trafic radar non identifié"],why:"L'ATC donne alors une information de trafic essentiel."},
+{q:"Arrivée en approche directe : un départ peut décoller dans n'importe quelle direction jusqu'à :",c:["5 min avant l'arrivée prévue au-dessus de la piste","3 min avant","2 min avant","10 min avant"],why:"Ensuite, seulement à 45° de l'inverse de l'approche, jusqu'à 3 min avant."},
+{q:"Entre deux départs IFR, la séparation peut descendre à 2 min si :",c:["Le premier est plus rapide de 40 kt ou plus","Le premier est plus rapide de 20 kt","Les routes divergent de 45°","Le second est plus rapide de 40 kt"],why:"1 min si les routes divergent d'au moins 45°."},
+{q:"Montée à travers le niveau d'un avion sur la même route, sans aide de suivi fréquent :",c:["15 min","10 min","5 min","20 min"],why:"10 min avec suivi fréquent ; 5 min sous condition de compte rendu."},
+{q:"Les deux routes divergent de 160°. C'est le cas :",c:["De routes opposées","De la même route","De routes croisées","De routes parallèles"],why:"Opposées : entre 135° et 225°."}
+]});
+
 LI.register({id:'010',code:'010',kind:'atpl',title:'Droit aérien',
  intro:"Air Law : conventions internationales, licences, règles de l'air, procédures, espaces, services ATS, aérodromes. Une fiche et des QCM par chapitre du manuel.",
  blocks:B});
