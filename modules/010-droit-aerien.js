@@ -945,6 +945,277 @@ bank:[
 {q:"Les deux routes divergent de 160°. C'est le cas :",c:["De routes opposées","De la même route","De routes croisées","De routes parallèles"],why:"Opposées : entre 135° et 225°."}
 ]});
 
+/* ================= 17. Contrôle des aéronefs ================= */
+B.push({id:'010-17',title:'17 · Contrôle des aéronefs',
+memo:`
+<h3>Radar</h3>
+<ul><li>Services : contrôle radar en route, contrôle radar d'approche, guidage (vectoring), approches PAR et SRA. Uniquement en espace contrôlé (information hors espace contrôlé possible).</li>
+<li>Séparation radar unique : <b>5 NM</b> (réductions vues au chapitre 16).</li>
+<li>Identification avant tout service : code transpondeur (le plus rapide), position géographique ou par rapport à une aide, virage d'au moins <b>30°</b> puis retour, transfert radar. Le contrôleur indique comment il a identifié (« radar contact… »).</li>
+<li>Code attribué conservé jusqu'à nouvel ordre ; pas de 7700 si déjà identifié.</li>
+<li>Fin de service : « radar service terminated », « resume own navigation ».</li></ul>
+<h3>Guidage radar</h3>
+<ul><li>Dans une aire de guidage (RVA) ; pas à moins de la moitié de la séparation radar ou <b>2,5 NM</b> du bord.</li>
+<li>Caps magnétiques : le contrôleur corrige le vent, pas le pilote.</li>
+<li>Pas de descente sous l'altitude de sécurité de la RVA avant d'être établi sur le localizer ou la finale, ou en approche à vue.</li>
+<li>Interception du localizer à <b>45°</b> au plus (30° en pistes parallèles), cap tenu au moins 1 NM.</li></ul>
+<h3>PAR et SRA</h3>
+<dl>
+<dt>PAR</dt><dd>précision ; guidage azimut et site jusqu'à la DH ; le contrôleur obtient l'autorisation d'atterrir (vers 4 NM, au plus tard 2 NM)</dd>
+<dt>SRA</dt><dd>non-précision ; hauteurs conseillées et distance ; arrêt à la RTR (souvent 2 NM) ; infos chaque NM (chaque 0,5 NM si RTR 1)</dd>
+<dt>Perte du contact radar</dt><dd>dans les 2 derniers NM : remise de gaz</dd>
+</dl>
+<h3>Contrôle d'aérodrome</h3>
+<ul><li>Gère l'accès à la piste ; un seul avion sur la piste à la fois.</li>
+<li>Décollage autorisé quand le précédent a franchi l'extrémité de piste ou a viré.</li>
+<li>Atterrissage : autorisation vers 4 NM, au plus tard <b>2 NM</b> ; sans autorisation à 2 NM : remise de gaz.</li>
+<li>« Piste dégagée » : quand tout l'avion a franchi le point d'attente.</li>
+<li>« Land after » : de jour, piste sèche, précédent en vue en permanence, occupation de piste limitée à 50 s, piste entière visible de la tour.</li>
+<li>Avant le roulage : piste, vent, QNH, température (turbines), visibilité ou RVR, heure. Vent en degrés <b>magnétiques</b>.</li>
+<li>Pas posé 5 min après l'autorisation d'atterrir : la tour prévient l'ACC ou le FIC, phase d'alerte.</li></ul>
+<h3>Contrôle d'approche</h3>
+<ul><li>Obligatoire dans une CTR ; consultatif hors CTR.</li>
+<li>Choisir de décoller hors vent face reste la décision du commandant de bord.</li>
+<li>Retard de plus de <b>30 min</b> : prévenir l'exploitant.</li>
+<li>Approche à vue IFR : références visuelles du sol et plafond au moins égal au niveau d'approche initiale, ou annonce du pilote ; séparation des autres arrivées et départs assurée.</li>
+<li>Terrain en vue avant la fin de la procédure : on la termine, sauf demande et autorisation d'approche à vue.</li>
+<li>Pilote qui ne connaît pas la procédure : l'ATC donne niveau initial, virage, route finale (seulement la route finale en approche directe).</li>
+<li>Vent significatif en début de finale : face 10 kt, arrière <b>2 kt</b>, travers 5 kt.</li></ul>
+<h3>Attente et EAT</h3>
+<ul><li>Premier arrivé, plus bas niveau ; séparation verticale avec les avions en route à moins de 5 min de l'attente.</li>
+<li>EAT transmise au plus tard au début de la descente ; révisée si l'écart atteint 5 min ; transmise d'urgence si l'attente atteint 30 min.</li>
+<li>L'avion suivant quitte l'attente quand le précédent annonce pouvoir finir sans IMC, ou est en vue de la tour avec atterrissage probable.</li></ul>`,
+bank:[
+{q:"Séparation radar standard (hors réductions) :",c:["5 NM","3 NM","10 NM","2,5 NM"],why:"Il n'existe qu'un standard de base : 5 NM."},
+{q:"Pour identifier un avion par manœuvre, le contrôleur demande un virage d'au moins :",c:["30°","15°","45°","90°"],why:"Puis retour sur la route."},
+{q:"En guidage radar, la correction de vent est faite par :",c:["Le contrôleur","Le pilote","Les deux","Personne"],why:"Le pilote vole le cap magnétique donné."},
+{q:"Un avion n'est pas guidé à moins de quelle distance du bord de l'aire de guidage radar ?",c:["La moitié de la séparation radar ou 2,5 NM, la plus grande","1 NM","5 NM","3 NM"],why:"Pour tenir compte des imprécisions."},
+{q:"Angle maximal d'interception du localizer en guidage radar (piste unique) :",c:["45°","30°","60°","20°"],why:"30° en pistes parallèles."},
+{q:"Une SRA (radar de surveillance) est :",c:["Une approche de non-précision","Une approche de précision","Une approche à vue","Une approche CAT I"],why:"PAR : précision. SRA : non-précision avec RTR."},
+{q:"En approche PAR, l'autorisation d'atterrir est obtenue par :",c:["Le contrôleur radar, normalement vers 4 NM","Le pilote, sur la fréquence tour","Le contrôleur radar à 1 NM","Personne : elle est implicite"],why:"Le pilote reste sur la fréquence PAR ; sans autorisation à 2 NM, remise de gaz."},
+{q:"Un avion en approche aux instruments n'a pas reçu d'autorisation d'atterrir. Il remet les gaz à :",c:["2 NM du seuil","4 NM du seuil","La DH","1 NM du seuil"],why:"L'autorisation est donnée vers 4 NM, au plus tard 2 NM."},
+{q:"L'avion suivant reçoit l'autorisation de décoller quand le précédent :",c:["A franchi l'extrémité de piste ou a commencé à virer","A quitté le sol","Est à 1000 ft","A annoncé « airborne »"],why:"Un seul avion sur la piste à la fois."},
+{q:"Le compte rendu « piste dégagée » se fait quand :",c:["Tout l'avion a franchi le point d'attente","L'avion a quitté l'axe de piste","L'avion a atteint la voie de circulation","L'avion est arrêté"],why:"Tout l'avion au-delà du point d'attente."},
+{q:"Une autorisation « land after » nécessite notamment :",c:["Le jour, une piste sèche et l'avion précédent en vue en permanence","La nuit avec radar","Une piste mouillée et un vent faible","L'accord de l'exploitant"],why:"Plus 50 s d'occupation de piste maximum et piste entière visible de la tour."},
+{q:"Le vent transmis par la tour est donné en degrés :",c:["Magnétiques","Vrais","Grille","Compas"],why:"Pour être comparé directement au compas."},
+{q:"Le contrôle d'approche prévient l'exploitant d'un retard au départ dépassant :",c:["30 min","15 min","1 h","2 h"],why:"Retenir l'avion au sol évite de l'attente à destination."},
+{q:"Un IFR voit le terrain avant la fin de la procédure. Il :",c:["Termine la procédure, sauf s'il demande et obtient une approche à vue","Passe automatiquement en approche à vue","Annule son IFR","Descend directement sous la MDA"],why:"La procédure doit être exécutée en entier sans clairance d'approche à vue."},
+{q:"En début de finale, une composante de vent arrière est significative à partir de :",c:["2 kt","5 kt","10 kt","15 kt"],why:"Face 10 kt, arrière 2 kt, travers 5 kt."},
+{q:"L'EAT est retransmise au pilote dès qu'elle change de :",c:["5 min ou plus","2 min","10 min","15 min"],why:"Et elle doit être transmise d'urgence si l'attente atteint 30 min."},
+{q:"Dans une CTR, le contrôle d'approche est :",c:["Obligatoire","Consultatif","Facultatif","Réservé aux IFR la nuit"],why:"Hors CTR, il est consultatif."}
+]});
+
+/* ================= 18. Information aéronautique ================= */
+B.push({id:'010-18',title:'18 · Information aéronautique (AIS)',
+memo:`
+<h3>Annexe 15</h3>
+<ul><li>Chaque État fournit un AIS (seul, en commun, ou délégué) et reste responsable de l'information publiée.</li>
+<li>Disponibilité : 24 h/24, sinon pendant le vol dans sa zone plus 2 h avant et après.</li>
+<li>Coordonnées en <b>WGS-84</b> depuis 1998.</li></ul>
+<h3>Paquet intégré (IAIP)</h3>
+<p>AIP et amendements · suppléments AIP · NOTAM et PIB · AIC · listes de contrôle et récapitulatifs.</p>
+<h3>AIP</h3>
+<dl>
+<dt>GEN</dt><dd>réglementation, administratif ; <b>différences avec l'OACI en GEN 1.7</b> ; tableaux, codes, services, redevances</dd>
+<dt>ENR</dt><dd>en route : règles, classes d'espace, attente, approche et départ, radar, calage, plan de vol, interception ; FIR, routes, aides, zones P/R/D</dd>
+<dt>AD</dt><dd>aérodromes et hélistations</dd>
+<dt>Contenu</dt><dd>information permanente ; <b>pas</b> de minima opérationnels (exploitant)</dd>
+</dl>
+<h3>AIRAC</h3>
+<ul><li>Changements opérationnels importants à dates communes tous les <b>28 jours</b>.</li>
+<li>Diffusés au moins <b>42 jours</b> avant la date d'effet (56 jours pour les changements majeurs) ; inchangés au moins 28 jours après.</li>
+<li>Un NOTAM annonce chaque amendement ou supplément AIRAC.</li></ul>
+<h3>Suppléments, NOTAM, AIC</h3>
+<dl>
+<dt>Supplément AIP</dt><dd>changement temporaire de <b>3 mois ou plus</b>, ou court mais avec beaucoup de texte/graphiques ; pages jaunes ; liste mensuelle</dd>
+<dt>NOTAM</dt><dd>information temporaire de courte durée, ou changement important à bref délai ; préavis souhaité de 24 h ; durée estimée d'une panne</dd>
+<dt>Pas de NOTAM</dt><dd>pannes partielles d'éclairage, maintenance courante, travaux sur piste non utilisée, parachutage local</dd>
+<dt>Liste de contrôle NOTAM</dt><dd>au moins une fois par mois</dd>
+<dt>AIC</dt><dd>prévisions de changements, information explicative ou administrative ; liste au moins annuelle</dd>
+<dt>AIC au Royaume-Uni</dt><dd>rose sécurité, jaune opérations, blanc administratif, mauve espaces réservés, vert cartes</dd>
+</dl>
+<h3>SNOWTAM et ASHTAM</h3>
+<ul><li>SNOWTAM : neige, glace, eau sur l'aire de mouvement ; validité <b>24 h</b> maximum ; frottement : 0,40 et plus = bon (5), 0,25 et moins = mauvais (1).</li>
+<li>Piste : sèche, humide (damp), mouillée (wet), flaques (water patches, au moins 25 % de la longueur), inondée (flooded).</li>
+<li>ASHTAM : activité volcanique ; validité 24 h. Rouge : éruption, cendres au-dessus du FL250 ; orange : sous le FL250 ; jaune : activité accrue ; vert : retour à la normale.</li>
+<li>SNOCLO : aérodrome fermé pour neige (VOLMET).</li></ul>`,
+bank:[
+{q:"Les différences d'un État avec les normes OACI figurent dans l'AIP en :",c:["GEN 1.7","ENR 1.7","AD 1.7","GEN 3"],why:"Partie GEN, section 1."},
+{q:"Les procédures d'attente, d'approche et de départ figurent dans la partie :",c:["ENR","GEN","AD","AIC"],why:"ENR 1."},
+{q:"Le cycle AIRAC est de :",c:["28 jours","30 jours","42 jours","56 jours"],why:"Dates d'effet communes tous les 28 jours."},
+{q:"Une information AIRAC est diffusée au moins :",c:["42 jours avant la date d'effet","28 jours avant","56 jours avant","14 jours avant"],why:"56 jours pour les changements majeurs."},
+{q:"Un changement temporaire de 3 mois ou plus est publié par :",c:["Un supplément AIP","Un NOTAM","Une AIC","Un amendement AIP"],why:"Les suppléments sont sur papier jaune."},
+{q:"La validité maximale d'un SNOWTAM est de :",c:["24 h","12 h","48 h","6 h"],why:"Comme l'ASHTAM."},
+{q:"Un code ASHTAM rouge indique une éruption avec des cendres :",c:["Au-dessus du FL250","Sous le FL250","Limitées au sol","Sans cendres"],why:"Orange : cendres sous le FL250."},
+{q:"L'AIP ne contient pas :",c:["Les minima opérationnels d'aérodrome","Les procédures d'approche","Les fréquences radio","Les zones dangereuses"],why:"Les minima sont fixés par l'exploitant."},
+{q:"Le paquet d'information intégré (IAIP) comprend :",c:["L'AIP, ses suppléments, les NOTAM et PIB, les AIC, les listes de contrôle","L'AIP et les NOTAM uniquement","L'AIP, les cartes et la météo","Les NOTAM et les AIC uniquement"],why:"Plus le service d'amendement de l'AIP."},
+{q:"Une liste de contrôle des NOTAM en vigueur est publiée au moins :",c:["Une fois par mois","Une fois par semaine","Tous les 28 jours AIRAC","Une fois par an"],why:"La liste des AIC, elle, est au moins annuelle."},
+{q:"« Water patches » est annoncé quand l'eau stagnante couvre au moins :",c:["25 % de la longueur de piste","10 %","50 %","Toute la piste"],why:"Le freinage peut être affecté par l'aquaplanage."},
+{q:"Depuis 1998, les coordonnées géographiques aéronautiques sont exprimées dans le système :",c:["WGS-84","ED-50","NAD-27","Lambert"],why:"World Geodetic System 1984."}
+]});
+
+/* ================= 19. Aérodromes : caractéristiques physiques ================= */
+B.push({id:'010-19',title:'19 · Aérodromes : caractéristiques',
+memo:`
+<h3>Annexe 14</h3>
+<ul><li>Aérodromes ouverts au public. Pas d'aire à signaux = pas de trafic sans radio.</li>
+<li>Aire de mouvement = aire de manœuvre + aires de trafic (+ zones d'entretien). L'aire de trafic sert aussi à vérifier l'altimètre (tolérance d'élévation 3 m / 10 ft).</li>
+<li>Altitude de l'aérodrome : point le plus haut de l'aire d'atterrissage.</li>
+<li>ARP : point de référence, en général près du centre de la piste principale.</li></ul>
+<h3>Code de référence</h3>
+<dl>
+<dt>Chiffre (longueur de référence)</dt><dd>1 &lt; 800 m · 2 : 800–1200 m · 3 : 1200–1800 m · 4 : ≥ 1800 m</dd>
+<dt>Lettre (envergure)</dt><dd>A &lt; 15 m · B 15–24 · C 24–36 · D 36–52 · E 52–65 · F 65–80 m</dd>
+<dt>Lettre (voie des roues extérieures)</dt><dd>A &lt; 4,5 m · B 4,5–6 · C 6–9 · D, E 9–14 · F 14–16 m</dd>
+</dl>
+<h3>Résistance et distances</h3>
+<ul><li>ACN/PCN pour les avions de plus de 5700 kg : utilisation possible si <b>PCN ≥ ACN</b>.</li>
+<li><b>TORA</b> : roulement ; <b>TODA</b> = TORA + prolongement dégagé (clearway), au plus 1,5 × TORA ; <b>ASDA</b> = TORA + prolongement d'arrêt (stopway) ; <b>LDA</b> : atterrissage.</li>
+<li>Clearway : longueur au plus la moitié de la TORA, au moins 75 m de part et d'autre de l'axe.</li>
+<li>Stopway : même largeur que la piste ; pour s'arrêter après un décollage interrompu.</li></ul>
+<h3>Pistes</h3>
+<ul><li>Coefficient d'utilisation (vent traversier) d'au moins <b>95 %</b>.</li>
+<li>Seuil décalé : barre transversale blanche et flèches.</li>
+<li>Repères de distance tous les 300 m, à partir de 300 m du seuil.</li>
+<li>Largeur : code 4 = <b>45 m</b> (60 m en F) ; code 3 : 30 m (45 m en D).</li>
+<li>Bande de piste : 60 m au-delà des extrémités (30 m pour un code 1 à vue) ; largeur 150 m de part et d'autre pour un code 3 ou 4 aux instruments, 75 m pour 1 et 2.</li>
+<li>RESA : au moins 90 m (recommandé 240 m en codes 3 et 4), deux fois la largeur de piste.</li>
+<li>Aire du radioaltimètre : 300 m avant le seuil, 60 m de part et d'autre.</li></ul>
+<h3>Voies de circulation</h3>
+<dl>
+<dt>Largeur</dt><dd>A 7,5 m · B 10,5 m · C 15 m (18 m si empattement ≥ 18 m) · D 18 m (23 m si voie ≥ 9 m) · E 23 m · F 25 m</dd>
+<dt>Marge roue-bord</dt><dd>A 1,5 m · B 2,25 m · C 3 m (4,5 m) · D à F 4,5 m</dd>
+<dt>Sortie rapide</dt><dd>50 kt (codes 3, 4) ou 35 kt (1, 2) sur piste mouillée ; angle de 25 à 45°, idéalement 30°</dd>
+<dt>Point d'attente piste</dt><dd>code 3/4 : 75 m (à vue ou non-précision), 90 m (précision) ; code 1/2 : 30–40 m (à vue), 60 m (CAT I)</dd>
+</dl>
+<ul><li>Aire d'isolement (intervention illicite) : au moins <b>100 m</b> des autres postes, bâtiments, zones publiques et réseaux enterrés.</li>
+<li>Espacement entre avions au parking : 3 m (code A), 7,5 m (code D et plus).</li></ul>`,
+bank:[
+{q:"Le chiffre de code 4 correspond à une longueur de référence de :",c:["1800 m ou plus","1200 à 1800 m","800 à 1200 m","2400 m ou plus"],why:"1 < 800, 2 : 800–1200, 3 : 1200–1800, 4 : ≥ 1800 m."},
+{q:"La lettre de code d'aérodrome dépend de :",c:["L'envergure et la voie des roues extérieures du train principal","La longueur de référence","La masse maximale","La longueur du fuselage"],why:"Élément 2 : envergure et voie extérieure."},
+{q:"Lettre de code E : envergure de :",c:["52 à moins de 65 m","36 à moins de 52 m","65 à 80 m","24 à moins de 36 m"],why:"D 36–52, E 52–65, F 65–80 m."},
+{q:"Quel code de référence est valide ?",c:["2B","6B","4G","7G"],why:"Chiffres de 1 à 4, lettres de A à F."},
+{q:"La TODA comprend :",c:["La TORA et le prolongement dégagé (clearway)","La TORA et le prolongement d'arrêt (stopway)","La TORA seule","La LDA et la clearway"],why:"ASDA = TORA + stopway."},
+{q:"Un prolongement d'arrêt (stopway) sert à :",c:["Arrêter un avion après un décollage interrompu","Prolonger la distance d'atterrissage","Effectuer une partie de la montée initiale","Accueillir les gros porteurs"],why:"Il a la même largeur que la piste."},
+{q:"Longueur maximale d'un prolongement dégagé (clearway) :",c:["La moitié de la TORA","La TORA","300 m","90 m"],why:"Et au moins 75 m de part et d'autre de l'axe."},
+{q:"Un avion peut utiliser une chaussée si :",c:["Son ACN est inférieur ou égal au PCN","Son ACN est supérieur au PCN","Sa masse est inférieure à 5700 kg","Le PCN est publié en NOTAM"],why:"PCN ≥ ACN."},
+{q:"Largeur minimale d'une piste de code 4 :",c:["45 m","30 m","60 m","23 m"],why:"60 m pour la lettre F."},
+{q:"L'aire du radioaltimètre s'étend avant le seuil d'une piste de précision sur au moins :",c:["300 m","200 m","500 m","100 m"],why:"Et 60 m de part et d'autre de l'axe prolongé."},
+{q:"Une barre transversale blanche sur une piste signale :",c:["Un seuil décalé","Une piste fermée","Une piste de plus de 2400 m","Une zone de toucher"],why:"Accompagnée de flèches vers le seuil."},
+{q:"Largeur d'une voie de circulation de code D pour des avions dont la voie extérieure est inférieure à 9 m :",c:["18 m","23 m","15 m","10,5 m"],why:"Sinon 23 m."},
+{q:"La RESA (aire de sécurité d'extrémité de piste) mesure au moins :",c:["90 m","240 m","60 m","300 m"],why:"240 m recommandés pour les codes 3 et 4."},
+{q:"Le marquage des distances fixes commence à :",c:["300 m du seuil","150 m du seuil","300 m du point d'aiming","Au seuil"],why:"Repères tous les 300 m."},
+{q:"Le coefficient d'utilisation d'un aérodrome (vent traversier) doit être d'au moins :",c:["95 %","90 %","99 %","80 %"],why:"Selon le nombre et l'orientation des pistes."},
+{q:"Une aire de stationnement isolée doit être à au moins :",c:["100 m des autres postes, bâtiments et zones publiques","50 m","200 m","500 m"],why:"Pour un avion sous intervention illicite."},
+{q:"Point d'attente d'une piste de précision CAT I de code 4 : distance de l'axe :",c:["90 m","75 m","60 m","107,5 m"],why:"107,5 m pour la lettre F."},
+{q:"Vitesse de conception d'une sortie rapide sur piste mouillée, code 3 ou 4 :",c:["50 kt","35 kt","60 kt","25 kt"],why:"35 kt pour les codes 1 et 2."}
+]});
+
+/* ================= 20. Aides visuelles, marques et panneaux ================= */
+B.push({id:'010-20',title:'20 · Marques et panneaux',
+memo:`
+<h3>Aides de signalisation</h3>
+<ul><li>Manche à air : cône tronqué d'au moins 3,6 m de long, 0,9 m de diamètre ; blanche ou orange ; la principale entourée d'un cercle blanc de 15 m ; éclairée si usage de nuit.</li>
+<li>T d'atterrissage : blanc ou orange.</li>
+<li>Projecteur de signalisation en tour : rouge, vert, blanc ; morse à au moins 4 mots/min.</li>
+<li>Aire à signaux : au moins 9 m de côté, bordure blanche de 0,3 m, visible à 10° au-dessus de l'horizon depuis 300 m.</li></ul>
+<h3>Marques de piste (blanches)</h3>
+<dl>
+<dt>Numéro</dt><dd>QFU magnétique ÷ 10 arrondi ; L, C, R de gauche à droite vu de l'approche ; 4 pistes : 09L 09R 10L 10R</dd>
+<dt>Axe</dt><dd>trait + intervalle de 50 à 75 m ; trait d'au moins 30 m</dd>
+<dt>Seuil (« touches de piano »)</dt><dd>à 6 m du seuil ; 18 m → 4 bandes · 23 m → 6 · 30 m → 8 · <b>45 m → 12</b> · 60 m → 16</dd>
+<dt>Seuil décalé</dt><dd>barre transversale + flèches avant le seuil</dd>
+<dt>Point d'aiming (2 bandes)</dt><dd>LDA &lt; 800 m : 150 m · 800–1200 : 250 m · 1200–2400 : 300 m · <b>≥ 2400 m : 400 m</b></dd>
+<dt>Zone de toucher</dt><dd>paires tous les 150 m ; 6 paires pour 2400 m et plus ; schéma A simple ou B codé distance</dd>
+<dt>Bandes latérales</dt><dd>sur les pistes de précision</dd>
+</dl>
+<h3>Marques de voie de circulation (jaunes)</h3>
+<ul><li>Axe : ligne jaune continue. Bandes jaunes latérales : bord non porteur.</li>
+<li><b>Schéma A</b> (deux lignes continues + deux pointillés) : point d'attente le plus proche de la piste ; point d'attente « à vue ».</li>
+<li><b>Schéma B</b> (« échelle ») : points d'attente plus éloignés (CAT II/III).</li>
+<li>Point d'attente intermédiaire : une ligne jaune pointillée.</li></ul>
+<h3>Panneaux</h3>
+<dl>
+<dt>Obligation</dt><dd>blanc sur <b>rouge</b> : piste, CAT I/II/III, point d'attente, NO ENTRY ; seuls panneaux rouges</dd>
+<dt>Position</dt><dd>jaune sur <b>noir</b> (bordure jaune)</dd>
+<dt>Direction, destination, sortie</dt><dd>noir sur <b>jaune</b></dd>
+<dt>Piste dégagée</dt><dd>reproduit le marquage du schéma A ; on sort de la zone sensible ILS</dd>
+<dt>Chiffres seuls</dt><dd>réservés aux pistes</dd>
+<dt>Côté</dt><dd>au moins à gauche ; à gauche pour les virages à gauche, à droite pour les virages à droite</dd>
+<dt>Éclairage</dt><dd>RVR &lt; 800 m ; de nuit pour pistes aux instruments ; de nuit pour pistes à vue de code 3 ou 4</dd>
+<dt>Lettres évitées</dt><dd>I, O, X pour les voies de circulation</dd>
+</dl>`,
+bank:[
+{q:"Une piste de 45 m de large comporte un marquage de seuil de :",c:["12 bandes","8 bandes","16 bandes","6 bandes"],why:"18 m → 4, 23 m → 6, 30 m → 8, 45 m → 12, 60 m → 16."},
+{q:"Sur une piste de 2400 m de LDA ou plus, le point d'aiming commence à :",c:["400 m du seuil","300 m du seuil","250 m du seuil","150 m du seuil"],why:"300 m entre 1200 et 2400 m de LDA."},
+{q:"Les marques de piste sont :",c:["Blanches","Jaunes","Blanches et rouges","Jaunes cernées de noir"],why:"Voies de circulation et parkings : jaunes."},
+{q:"Un panneau d'obligation se présente en :",c:["Lettres blanches sur fond rouge","Lettres noires sur fond jaune","Lettres jaunes sur fond noir","Lettres rouges sur fond blanc"],why:"Le rouge est réservé aux panneaux d'obligation."},
+{q:"Un panneau de position (location sign) se présente en :",c:["Lettres jaunes sur fond noir","Lettres noires sur fond jaune","Lettres blanches sur fond rouge","Lettres blanches sur fond bleu"],why:"Direction et destination : noir sur jaune."},
+{q:"Le marquage de point d'attente le plus proche de la piste est :",c:["Le schéma A (deux lignes continues et deux pointillées)","Le schéma B (échelle)","Une ligne jaune pointillée","Une barre rouge"],why:"Schéma B pour les points d'attente plus éloignés (CAT II/III)."},
+{q:"Sur trois pistes parallèles orientées au 090, on lit de gauche à droite vu de l'approche :",c:["09L, 09C, 09R","09R, 09C, 09L","09, 10, 11","09L, 09R, 10L"],why:"Quatre pistes : 09L 09R 10L 10R."},
+{q:"Les touches de piano du seuil commencent à :",c:["6 m du seuil","3 m du seuil","Au seuil exactement","30 m du seuil"],why:"Bandes d'au moins 30 m de long."},
+{q:"Les paires de marques de zone de toucher sont espacées de :",c:["150 m","300 m","100 m","50 m"],why:"6 paires pour une piste de 2400 m ou plus."},
+{q:"Les panneaux doivent être éclairés quand la RVR est inférieure à :",c:["800 m","550 m","350 m","1500 m"],why:"Et de nuit pour les pistes aux instruments et les pistes à vue de code 3 ou 4."},
+{q:"Un panneau ne portant que des chiffres désigne :",c:["Une piste","Une voie de circulation","Un poste de stationnement","Une fréquence"],why:"Les chiffres seuls sont réservés aux pistes."},
+{q:"La manche à air principale est repérée par :",c:["Un cercle blanc de 15 m de diamètre","Un carré blanc de 9 m","Un T blanc","Un cercle jaune de 10 m"],why:"Bande de 1,2 m de large."}
+]});
+
+/* ================= 21. Balisage lumineux ================= */
+B.push({id:'010-21',title:'21 · Balisage lumineux',
+memo:`
+<h3>Généralités</h3>
+<ul><li>Feux surélevés : frangibles et assez bas pour les hélices et les nacelles.</li>
+<li>Feux éteints : rallumables en moins d'1 h. Sans alimentation de secours, feux de secours au moins sur la piste principale.</li>
+<li>Phare d'aérodrome : éclats blancs, ou blancs et verts (terre) ; blancs et jaunes (hydrobase).</li>
+<li>Phare d'identification : indicatif morse en vert (terre), jaune (hydrobase).</li></ul>
+<h3>Rampe d'approche (blanche)</h3>
+<dl>
+<dt>Simple</dt><dd>axe sur au moins <b>420 m</b>, barre transversale à 300 m ; pistes à vue ou non-précision</dd>
+<dt>CAT I</dt><dd><b>900 m</b> ; Calvert : 5 barres espacées de 150 m ; OACI : barrettes et une barre à 300 m</dd>
+<dt>CAT II/III</dt><dd>900 m ; 300 derniers mètres renforcés, barrettes latérales <b>rouges</b></dd>
+<dt>Barrette</dt><dd>au moins 3 feux rapprochés</dd>
+</dl>
+<h3>Indicateurs de pente</h3>
+<ul><li><b>PAPI</b> : 4 feux en ligne. 2 blancs + 2 rouges = sur le plan ; 3 blancs = un peu haut ; 4 blancs = trop haut ; 3 rouges = un peu bas ; 4 rouges = trop bas.</li>
+<li>Un PAPI de chaque côté si la piste sert au circling.</li>
+<li>MEHT : hauteur minimale de l'œil au seuil sur le plan ; à 400 m d'aiming, environ 65 ft.</li>
+<li>VASI : 2 barres. Blanc devant + rouge derrière = sur le plan ; tout blanc = trop haut ; tout rouge = trop bas.</li></ul>
+<h3>Feux de piste</h3>
+<dl>
+<dt>Bord</dt><dd>blancs ; <b>rouges</b> avant un seuil décalé (vu de l'approche) ; <b>jaunes</b> sur les 600 derniers mètres (ou le dernier tiers)</dd>
+<dt>Seuil</dt><dd><b>verts</b> vers l'approche ; barres latérales si seuil décalé</dd>
+<dt>Identification du seuil</dt><dd>éclats blancs</dd>
+<dt>Extrémité</dt><dd><b>rouges</b>, au moins 6</dd>
+<dt>Axe</dt><dd>blancs ; rouge et blanc alternés de 900 à 300 m de la fin ; tout rouge sur les 300 derniers mètres ; obligatoires en CAT II/III et pour décoller sous 400 m de RVR</dd>
+<dt>Zone de toucher</dt><dd>blancs, sur 900 m (CAT II/III)</dd>
+<dt>Prolongement d'arrêt</dt><dd>rouges vers la piste</dd>
+</dl>
+<h3>Feux de circulation</h3>
+<dl>
+<dt>Bord de voie</dt><dd><b>bleus</b>, omnidirectionnels</dd>
+<dt>Axe de voie</dt><dd><b>verts</b> ; verts et jaunes alternés dans la zone sensible ILS et sur les sorties rapides ; requis sous 350 m de RVR</dd>
+<dt>Barre d'arrêt</dt><dd><b>rouge</b> ; on ne la franchit qu'éteinte et avec autorisation ; à chaque point d'attente sous 350 m de RVR</dd>
+<dt>Point d'attente intermédiaire</dt><dd>3 feux jaunes fixes</dd>
+<dt>Feux de protection de piste</dt><dd>jaunes clignotants (configurations A et B)</dd>
+</dl>`,
+bank:[
+{q:"Une rampe d'approche Calvert complète comporte :",c:["5 barres","4 barres","3 barres","2 barres"],why:"Espacées de 150 m sur 900 m."},
+{q:"Longueur d'une rampe d'approche CAT I :",c:["900 m","420 m","600 m","1200 m"],why:"Rampe simple : au moins 420 m."},
+{q:"Les feux d'extrémité de piste sont :",c:["Rouges","Verts","Blancs","Jaunes"],why:"Les feux de seuil sont verts vers l'approche."},
+{q:"Les feux de seuil de piste sont :",c:["Verts","Rouges","Blancs","Jaunes"],why:"Fixes, unidirectionnels vers l'approche."},
+{q:"Les feux de bord de voie de circulation sont :",c:["Bleus","Verts","Jaunes","Blancs"],why:"Les feux d'axe de voie sont verts."},
+{q:"Les feux d'axe de piste, sur les 300 derniers mètres, sont :",c:["Rouges","Rouges et blancs alternés","Blancs","Jaunes"],why:"Rouge et blanc alternés de 900 à 300 m de la fin."},
+{q:"Sur les 600 derniers mètres, les feux de bord de piste peuvent être :",c:["Jaunes","Rouges","Verts","Bleus"],why:"Zone de prudence : 600 m ou le dernier tiers."},
+{q:"Feux de bord de piste vus de l'approche entre le début de piste et un seuil décalé :",c:["Rouges","Blancs","Jaunes","Verts"],why:"Partie non utilisable pour l'atterrissage."},
+{q:"PAPI : trois feux blancs et un rouge indiquent :",c:["Légèrement au-dessus du plan","Sur le plan","Légèrement en dessous","Très au-dessus"],why:"2 blancs + 2 rouges = sur le plan."},
+{q:"VASI : les deux barres apparaissent rouges. L'avion est :",c:["Trop bas","Sur le plan","Trop haut","À droite de l'axe"],why:"Blanc devant + rouge derrière = sur le plan."},
+{q:"Les feux d'axe de voie de circulation dans la zone sensible ILS sont :",c:["Verts et jaunes alternés","Verts","Bleus","Rouges et blancs"],why:"Aussi sur les sorties rapides."},
+{q:"Une barre d'arrêt allumée signifie :",c:["Arrêt : on ne la franchit pas avant extinction et autorisation","Céder le passage puis continuer","Piste fermée","Point d'attente intermédiaire"],why:"Obligatoire à chaque point d'attente sous 350 m de RVR."},
+{q:"Les feux de protection de piste (runway guard lights) sont :",c:["Jaunes clignotants","Rouges fixes","Verts clignotants","Blancs à éclats"],why:"Ils avertissent qu'on va entrer sur une piste en service."},
+{q:"Le phare d'un aérodrome terrestre émet des éclats :",c:["Blancs, ou blancs et verts","Blancs et jaunes","Verts uniquement","Rouges"],why:"Blancs et jaunes pour une hydrobase."},
+{q:"Les feux de zone de toucher s'étendent depuis le seuil sur :",c:["900 m","300 m","600 m","1200 m"],why:"Sur les pistes CAT II/III de 1800 m et plus."}
+]});
+
 LI.register({id:'010',code:'010',kind:'atpl',title:'Droit aérien',
  intro:"Air Law : conventions internationales, licences, règles de l'air, procédures, espaces, services ATS, aérodromes. Une fiche et des QCM par chapitre du manuel.",
  blocks:B});
