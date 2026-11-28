@@ -311,6 +311,373 @@ bank:[
 {q:"Pour suivre une qualification de type multipilote, il faut notamment :",c:["70 h de CdB sur avion, une IR multimoteur, le théorique ATPL et le MCC","1500 h de vol","500 h en multipilote","Une ATPL déjà délivrée"],why:"Prérequis Part-FCL pour un type multipilote."}
 ]});
 
+/* ================= 6. Règles de l'air ================= */
+B.push({id:'010-06',title:"6 · Règles de l'air",
+memo:`
+<h3>Application (annexe 2)</h3>
+<ul><li>Au-dessus de la <b>haute mer</b> : règles OACI sans exception.</li>
+<li>Au-dessus d'un État étranger : les règles de cet État priment.</li>
+<li>Le commandant de bord a l'autorité finale sur l'aéronef. On ne déroge aux règles que si la sécurité l'exige.</li>
+<li>Alcool (JAR-OPS) : pas plus de 0,2 ‰.</li></ul>
+<h3>VMC</h3>
+<dl>
+<dt>Classes A à E, ≥ FL100</dt><dd>8 km ; 1500 m horizontal, 1000 ft vertical des nuages</dd>
+<dt>Classes A à E, &lt; FL100</dt><dd>5 km ; 1500 m, 1000 ft</dd>
+<dt>Classes F, G, ≥ FL100</dt><dd>8 km ; 1500 m, 1000 ft</dd>
+<dt>F, G, de 3000 ft AMSL à FL100</dt><dd>5 km ; 1500 m, 1000 ft</dd>
+<dt>F, G, sous 3000 ft AMSL ou 1000 ft sol</dt><dd>5 km, hors nuages et en vue de la surface</dd>
+</dl>
+<h3>VFR</h3>
+<dl>
+<dt>Décollage, atterrissage, entrée en circuit dans une CTR</dt><dd>sans clairance ATC : plafond ≥ <b>1500 ft</b> et visibilité au sol ≥ <b>5 km</b></dd>
+<dt>Hauteurs minimales</dt><dd>1000 ft au-dessus de l'obstacle le plus haut dans 600 m (agglomération, rassemblement) ; 500 ft ailleurs</dd>
+<dt>Clairance obligatoire</dt><dd>au-dessus du FL200 ; en transsonique ou supersonique</dd>
+<dt>Interdit</dt><dd>au-dessus du FL285 en espace RVSM ; en classe A</dd>
+<dt>Niveaux VFR</dt><dd>milliers + 500 ft, selon la règle semi-circulaire</dd>
+<dt>Sans radio</dt><dd>possible en classes E, F, G</dd>
+<dt>SVFR</dt><dd>dans une CTR seulement, sous les VMC, avec clairance ; visibilité au sol ≥ <b>1500 m</b> (JAR-OPS : 3000 m)</dd>
+</dl>
+<h3>IFR</h3>
+<dl>
+<dt>Altitude minimale</dt><dd>sauf altitude publiée : <b>2000 ft</b> au-dessus de l'obstacle le plus haut dans <b>8 km</b> en relief ; <b>1000 ft</b> ailleurs</dd>
+<dt>Règle semi-circulaire</dt><dd>route magnétique 000–179 : niveaux impairs ; 180–359 : pairs</dd>
+<dt>RVSM</dt><dd>du FL290 au FL410, séparation 1000 ft, VFR interdit, ACAS et approbation requis</dd>
+<dt>Passer IFR → VFR</dt><dd>« cancelling my IFR flight », seulement à l'initiative du pilote, pour une période raisonnable de VMC</dd>
+<dt>Hors espace contrôlé</dt><dd>compte rendu 30 min après la sortie, puis toutes les heures</dd>
+</dl>
+<h3>Priorités</h3>
+<ul><li>Face à face : chacun vire à <b>droite</b>.</li>
+<li>Routes convergentes : celui qui a l'autre à sa <b>droite</b> cède le passage.</li>
+<li>Ordre : avion &lt; dirigeable &lt; planeur &lt; ballon. Un aéronef qui remorque est prioritaire sur les motorisés.</li>
+<li>Dépassement (dans un angle de moins de 70° de l'axe arrière) : le dépassé est prioritaire, on dépasse par la droite.</li>
+<li>À l'atterrissage, le plus bas est prioritaire (sans en abuser). Un aéronef au sol cède le passage à celui qui atterrit ou décolle.</li>
+<li>L'aéronef prioritaire maintient cap et vitesse.</li>
+<li>Circuit d'aérodrome : virages à gauche sauf indication contraire.</li></ul>
+<h3>Plan de vol</h3>
+<dl>
+<dt>Obligatoire</dt><dd>vol contrôlé ; IFR en espace à service consultatif ; passage de frontière ; zones désignées</dd>
+<dt>Dépôt</dt><dd>au moins <b>60 min</b> avant le départ ; en vol, reçu au moins 10 min avant l'entrée en espace contrôlé</dd>
+<dt>Retard</dt><dd>modifier ou annuler au-delà de <b>30 min</b> après l'EOBT (vol contrôlé), 1 h (non contrôlé)</dd>
+<dt>Case 8</dt><dd>I, V, Y (IFR puis VFR), Z (VFR puis IFR)</dd>
+<dt>EET (case 16)</dt><dd>VFR : jusqu'à la verticale de destination ; IFR : jusqu'à l'IAF</dd>
+<dt>Écarts à signaler</dt><dd>TAS ± 5 % ; estimée modifiée de plus de 3 min</dd>
+<dt>RPL</dt><dd>vols répétitifs : au moins 10 fois</dd>
+</dl>
+<h3>Panne radio (IFR)</h3>
+<dl>
+<dt>En VMC</dt><dd>rester VMC, atterrir sur l'aérodrome convenable le plus proche, prévenir l'ATC</dd>
+<dt>En IMC, zone radar</dt><dd>7600, garder le plan de vol en cours <b>7 min</b>, puis vitesse et niveau du plan de vol déposé</dd>
+<dt>En IMC, sans radar</dt><dd><b>20 min</b> après le point de compte rendu manqué</dd>
+<dt>Ensuite</dt><dd>vers l'aide de destination, descente à l'EAT (sinon l'ETA), atterrir si possible dans les <b>30 min</b></dd>
+</dl>
+<h3>Transpondeur</h3>
+<dl><dt>7700</dt><dd>urgence (détresse)</dd><dt>7600</dt><dd>panne radio</dd><dt>7500</dt><dd>intervention illicite</dd>
+<dt>7000</dt><dd>VFR sans service radar</dd><dt>2000</dt><dd>entrée dans une zone radar sans code attribué</dd><dt>Toujours</dt><dd>avec le mode C</dd></dl>
+<h3>Interception</h3>
+<ul><li>Suivre les instructions de l'intercepteur, même si elles contredisent l'ATC (et demander des éclaircissements).</li>
+<li>Appeler sur <b>121,5 MHz</b> (puis 243,0), transpondeur <b>7700</b> + C.</li>
+<li>« Suivez-moi » : battements d'ailes, puis virage lent, en général à gauche. « Vous pouvez continuer » : dégagement brusque en montée d'au moins 90°.</li>
+<li>Intervention illicite sans contact ATC : 121,5, 7500, et voler à 1000 ft d'un niveau IFR au-dessus du FL290, 500 ft en dessous.</li></ul>
+<h3>Signaux lumineux de la tour</h3>
+<dl>
+<dt>Vert fixe</dt><dd>en vol : autorisé à atterrir ; au sol : autorisé à décoller</dd>
+<dt>Rouge fixe</dt><dd>en vol : céder le passage, continuer à tourner ; au sol : stop</dd>
+<dt>Vert clignotant</dt><dd>en vol : revenez atterrir, attendez l'autorisation ; au sol : roulage autorisé</dd>
+<dt>Rouge clignotant</dt><dd>en vol : aérodrome dangereux, n'atterrissez pas ; au sol : dégagez l'aire d'atterrissage</dd>
+<dt>Blanc clignotant</dt><dd>en vol : atterrissez ici après autorisation, puis aire de trafic ; au sol : retour au point de départ</dd>
+<dt>Fusée rouge</dt><dd>n'atterrissez pas pour le moment, quelles que soient les instructions précédentes</dd>
+<dt>Accusé de réception</dt><dd>en vol : battements d'ailes de jour, phares deux fois de nuit ; au sol : gouvernes</dd>
+</dl>
+<h3>Signaux au sol</h3>
+<dl>
+<dt>T blanc</dt><dd>sens de décollage et d'atterrissage (le long de la hampe)</dd>
+<dt>Haltère blanc</dt><dd>circulation au sol sur les surfaces revêtues uniquement</dd>
+<dt>Croix blanche double</dt><dd>vol à voile en cours</dd>
+<dt>Panneau rouge, croix jaune</dt><dd>aérodrome inutilisable, atterrissage interdit</dd>
+<dt>Panneau rouge, diagonale jaune</dt><dd>aire de manœuvre en mauvais état</dd>
+<dt>Flèche rouge et jaune</dt><dd>circuit à droite</dd>
+<dt>Fusées rouges et vertes toutes les 10 s</dt><dd>vous entrez dans une zone réglementée, interdite ou dangereuse</dd>
+</dl>
+<ul><li>Feux anticollision allumés en vol de jour comme de nuit, et au sol moteurs tournants.</li>
+<li>Identifiant de zone P, R ou D : non réutilisé pendant au moins 12 mois.</li>
+<li>Vol en IMC simulée : double commande et pilote de sécurité qualifié aux commandes.</li></ul>`,
+bank:[
+{q:"VMC en classe C sous le FL100 :",c:["5 km de visibilité, 1500 m horizontalement et 1000 ft verticalement des nuages","8 km, 1500 m et 1000 ft","5 km, hors nuages et en vue de la surface","1500 m, hors nuages"],why:"A à E sous FL100 : 5 km, 1500 m, 1000 ft. 8 km au-dessus du FL100."},
+{q:"VMC en classe G sous 3000 ft AMSL :",c:["5 km, hors nuages et en vue de la surface","8 km, 1500 m et 1000 ft des nuages","1500 m, 1000 ft des nuages","3 km, hors nuages"],why:"Sous 3000 ft AMSL ou 1000 ft sol, en F et G : 5 km, hors nuages, en vue de la surface."},
+{q:"Sans clairance ATC, un VFR ne peut décoller d'un aérodrome situé dans une CTR que si :",c:["Le plafond est d'au moins 1500 ft et la visibilité au sol d'au moins 5 km","Le plafond est d'au moins 1000 ft et la visibilité de 3 km","La visibilité est d'au moins 1500 m","Le plafond est d'au moins 3000 ft"],why:"Plafond 450 m (1500 ft), visibilité au sol 5 km."},
+{q:"Visibilité au sol minimale pour un vol VFR spécial (OACI) :",c:["1500 m","800 m","3000 m","5 km"],why:"OACI : 1500 m. JAR-OPS demande 3000 m pour commencer un SVFR."},
+{q:"Un vol VFR spécial n'est possible que :",c:["Dans une CTR, avec clairance ATC","Dans un espace de classe G","Hors espace contrôlé, de jour","Au-dessus du FL100"],why:"SVFR : vol VFR autorisé dans une CTR en conditions inférieures aux VMC."},
+{q:"Sauf altitude minimale publiée, un vol IFR en région montagneuse doit passer au moins :",c:["2000 ft au-dessus de l'obstacle le plus haut dans un rayon de 8 km","1000 ft au-dessus de l'obstacle le plus haut dans un rayon de 8 km","2000 ft au-dessus de l'obstacle le plus haut dans un rayon de 5 km","1500 ft au-dessus du relief"],why:"2000 ft en relief, 1000 ft ailleurs, dans 8 km (5 NM) de la position estimée."},
+{q:"Deux avions se rapprochent face à face :",c:["Chacun vire à droite","Celui qui a l'autre à sa droite cède le passage","Le plus haut monte, le plus bas descend","Le plus rapide cède le passage"],why:"Face à face : les deux virent à droite."},
+{q:"Deux avions convergent à la même altitude. Qui cède le passage ?",c:["Celui qui a l'autre à sa droite","Celui qui a l'autre à sa gauche","Le plus rapide","Le plus lourd"],why:"Celui qui voit l'autre à sa droite cède, en passant derrière."},
+{q:"Un avion motorisé et un planeur convergent :",c:["L'avion cède le passage","Le planeur cède le passage","Celui qui a l'autre à sa droite cède","Les deux virent à droite"],why:"Avion < dirigeable < planeur < ballon."},
+{q:"Un aéronef en dépasse un autre. Il doit :",c:["Le dépasser par la droite","Le dépasser par la gauche","Le dépasser par-dessus","Le dépasser par-dessous"],why:"Le dépassé est prioritaire ; le dépassant modifie son cap vers la droite."},
+{q:"Pour un vol contrôlé, le plan de vol doit être déposé au moins :",c:["60 min avant le départ","30 min avant le départ","10 min avant l'entrée en espace contrôlé","2 h avant le départ"],why:"60 min. En vol : reçu au moins 10 min avant l'entrée en espace contrôlé."},
+{q:"Un vol contrôlé a un retard de plus de 30 min sur l'EOBT. Le plan de vol doit être :",c:["Modifié, ou annulé et redéposé","Maintenu tel quel","Annulé définitivement","Prolongé automatiquement d'une heure"],why:"30 min pour un vol contrôlé, 1 h pour un vol non contrôlé."},
+{q:"Un vol commence en IFR et se termine en VFR. Case 8 du plan de vol :",c:["Y","Z","I","V"],why:"Y = IFR puis VFR. Z = VFR puis IFR."},
+{q:"Dans un plan de vol IFR, l'EET (case 16) est le temps estimé :",c:["Du décollage jusqu'au repère d'approche initiale (IAF)","Du décollage jusqu'à l'atterrissage","Bloc à bloc","Du décollage jusqu'à la verticale de destination"],why:"IFR : jusqu'à l'IAF. VFR : jusqu'à la verticale de destination."},
+{q:"Il faut prévenir l'ATC si la TAS moyenne en croisière varie de :",c:["± 5 %","± 3 %","± 10 kt","± 10 %"],why:"Et si une estimée change de plus de 3 min."},
+{q:"Panne radio en IMC dans une zone sous contrôle radar. Le pilote garde le plan de vol en cours pendant :",c:["7 min, puis vitesse et niveau du plan de vol déposé","20 min","3 min","30 min"],why:"7 min en zone radar, 20 min hors radar."},
+{q:"Après une panne radio en IFR, l'atterrissage doit se faire si possible dans les :",c:["30 min après l'ETA ou la dernière EAT acquittée, la plus tardive des deux","15 min après l'ETA","60 min après l'ETA","10 min après le début de l'approche"],why:"Descente à l'EAT (sinon l'ETA), atterrissage dans les 30 min."},
+{q:"Panne radio en IFR alors que l'avion est en VMC :",c:["Rester en VMC, atterrir sur l'aérodrome convenable le plus proche et prévenir l'ATC","Continuer vers la destination au niveau assigné","Revenir à l'aérodrome de départ","Monter au niveau du plan de vol déposé"],why:"Procédure VMC, que le vol soit IFR ou VFR."},
+{q:"Code transpondeur en cas d'intervention illicite :",c:["7500","7600","7700","7000"],why:"7500 illicite, 7600 radio, 7700 urgence."},
+{q:"Un avion intercepté affiche au transpondeur :",c:["7700 avec le mode C","7500 avec le mode C","7600 avec le mode C","2000 avec le mode C"],why:"Sauf instruction contraire de l'ATC."},
+{q:"Les instructions de l'intercepteur contredisent celles de l'ATC. Le pilote intercepté :",c:["Suit l'intercepteur et demande des éclaircissements","Suit l'ATC","Choisit l'instruction la plus sûre","Affiche 7500"],why:"On obéit à l'intercepteur."},
+{q:"L'intercepteur dégage brusquement en montée d'au moins 90° sans couper la trajectoire. Cela signifie :",c:["Vous pouvez continuer","Suivez-moi","Atterrissez sur cet aérodrome","Vous êtes en détresse"],why:"Signal « you may proceed »."},
+{q:"En vol, la tour vous adresse des éclats verts. Cela signifie :",c:["Revenez pour atterrir et attendez l'autorisation","Autorisé à atterrir","Céder le passage et continuer à tourner","Atterrissez ici puis rejoignez l'aire de trafic"],why:"Vert fixe : autorisé à atterrir. Vert clignotant : revenez et attendez."},
+{q:"Au sol, la tour vous adresse des éclats rouges. Cela signifie :",c:["Dégagez l'aire d'atterrissage","Stop","Retournez au point de départ","Roulage autorisé"],why:"Rouge fixe au sol : stop. Rouge clignotant : dégagez l'aire d'atterrissage."},
+{q:"En vol, une fusée rouge tirée depuis le sol signifie :",c:["N'atterrissez pas pour le moment, malgré les instructions précédentes","Aérodrome inutilisable","Vous entrez dans une zone interdite","Revenez atterrir"],why:"Rouge clignotant : aérodrome dangereux. Fusées rouges et vertes : zone réglementée."},
+{q:"Dans l'aire à signaux, une double croix blanche horizontale indique :",c:["Vol à voile en cours","Piste inutilisable","Aérodrome fermé","Largage de banderoles"],why:"Croix blanches simples sur une piste : partie inutilisable."},
+{q:"Dans l'aire à signaux, un haltère blanc indique :",c:["Circulation au sol limitée aux surfaces revêtues","Décollages et atterrissages sur piste, roulage libre","Circuit à droite","Hélicoptères uniquement"],why:"Avec bandes noires : décollage et atterrissage sur piste, roulage pas limité aux revêtements."},
+{q:"Un vol VFR nécessite une clairance ATC au-dessus du :",c:["FL200","FL195","FL100","FL285"],why:"Et en vol transsonique ou supersonique. Interdit au-dessus du FL285 en RVSM."},
+{q:"Route magnétique 095° en IFR sous le FL290. Niveau correct :",c:["FL110","FL100","FL115","FL120"],why:"Routes 000–179 : niveaux impairs ; FL115 serait un niveau VFR."},
+{q:"Route magnétique 200° en VFR au-dessus de l'altitude de transition. Niveau correct :",c:["FL65","FL60","FL55","FL70"],why:"Routes 180–359 : pairs + 500 ft en VFR."},
+{q:"Les feux anticollision, s'ils sont installés, doivent être allumés :",c:["En vol de jour comme de nuit, et au sol moteurs tournants","De nuit uniquement","Seulement en espace contrôlé","Seulement au roulage"],why:"Ils signalent aussi qu'un avion est habité et que les moteurs peuvent démarrer."},
+{q:"Un IFR veut annuler son plan de vol IFR et continuer en VFR. Il annonce :",c:["« Cancelling my IFR flight »","« Cancelling my flight plan »","« Request VFR »","« Changing to VFR »"],why:"Le changement de règles se fait à l'initiative du pilote."},
+{q:"Un identifiant de zone dangereuse supprimée ne peut être réutilisé avant :",c:["12 mois","6 mois","3 mois","5 ans"],why:"Pour permettre la réimpression des cartes."},
+{q:"Pour signaler qu'il doit atterrir sans autre assistance (panne radio), un avion :",c:["Allume et éteint plusieurs fois ses phares d'atterrissage","Bat des ailes","Lance une fusée rouge","Affiche 7700"],why:"Situation sans urgence vitale."}
+]});
+
+/* ================= 7. Départs aux instruments ================= */
+B.push({id:'010-07',title:'7 · Départs aux instruments',
+memo:`
+<h3>Référence</h3>
+<dl>
+<dt>PANS-OPS</dt><dd>Doc 8168 : vol. 1 procédures de vol (pilotes), vol. 2 construction des procédures</dd>
+<dt>Opérations par faible visibilité</dt><dd>RVR &lt; 800 m</dd>
+<dt>Hypothèse</dt><dd>tous moteurs en fonctionnement ; la panne après V1 relève de l'exploitant</dd>
+</dl>
+<h3>Pente et marges</h3>
+<dl>
+<dt>PDG</dt><dd><b>3,3 %</b> = 2,5 % (surface OIS) + 0,8 % de marge croissante</dd>
+<dt>MOC au DER</dt><dd><b>0</b>, puis + 0,8 % de la distance parcourue</dd>
+<dt>Zone de début de virage</dt><dd>MOC 90 m (295 ft)</dd>
+<dt>Relief</dt><dd>marge accrue si vent moyen ≥ 37 km/h avec rabattants</dd>
+</dl>
+<h3>Types de départ</h3>
+<dl>
+<dt>Départ rectiligne</dt><dd>route initiale à moins de <b>15°</b> de l'axe de piste ; guidage acquis dans les 20 km (10,8 NM) après le DER</dd>
+<dt>Départ avec virage</dt><dd>virage de plus de 15° ; vol rectiligne jusqu'à au moins <b>120 m (394 ft)</b> au-dessus du DER ; guidage dans les 10 km (5,4 NM) après le virage</dd>
+<dt>Omnidirectionnel</dt><dd>sans guidage ; montée dans l'axe jusqu'à 394 ft, 295 ft de marge avant un virage de plus de 15°, pas de virage avant 600 m du début de piste</dd>
+</dl>
+<h3>À retenir</h3>
+<ul><li>Le pilote corrige le vent sur les routes publiées ; en guidage radar, il suit le cap donné sans corriger.</li>
+<li>Le relief autour de l'aérodrome est le premier facteur de conception d'une procédure.</li>
+<li>La catégorie d'avion fixe la vitesse maximale à respecter sur le départ.</li>
+<li>Un SID part du DER et se termine à l'entrée dans le réseau en route.</li>
+<li><b>MSA</b> : 300 m (984 ft) de marge dans un rayon de <b>25 NM</b> autour de l'aide.</li>
+<li>Virages RNAV : fly-by, fly-over, à une altitude, à rayon fixe (RNP).</li></ul>`,
+bank:[
+{q:"Un départ rectiligne a une route initiale alignée sur l'axe de piste à moins de :",c:["15°","10°","30°","5°"],why:"Au-delà de 15°, c'est un départ avec virage."},
+{q:"La pente de calcul d'une procédure de départ (PDG) est normalement de :",c:["3,3 %","2,5 %","0,8 %","5 %"],why:"2,5 % de surface OIS + 0,8 % de marge."},
+{q:"La marge de franchissement d'obstacles au DER (fin de piste au départ) vaut :",c:["0","90 m","0,8 %","35 ft"],why:"Elle part de 0 au DER et croît de 0,8 % de la distance."},
+{q:"Sur un départ avec virage, on vole en ligne droite au moins jusqu'à :",c:["120 m (394 ft) au-dessus du DER","90 m (295 ft) au-dessus du DER","300 m (984 ft) au-dessus de l'aérodrome","1500 ft"],why:"Puis le virage commence à une altitude, un repère ou une aide."},
+{q:"Dans la zone de début de virage d'un départ, la marge minimale d'obstacles est :",c:["90 m (295 ft)","120 m (394 ft)","300 m (984 ft)","50 m (164 ft)"],why:"90 m dans la zone de début de virage."},
+{q:"Le guidage d'un départ rectiligne doit être acquis dans les :",c:["20 km (10,8 NM) après le DER","10 km (5,4 NM) après le DER","5 NM après le décollage","25 NM"],why:"10 km après la fin du virage pour un départ avec virage."},
+{q:"La MSA garantit 300 m de marge dans un rayon de :",c:["25 NM","15 NM","30 NM","10 NM"],why:"25 NM autour de l'aide, de l'IAF ou de l'IF."},
+{q:"DER signifie :",c:["Departure End of Runway","Distance to End of Route","Departure End of Route","Distance to End of Runway"],why:"Extrémité de piste au départ."},
+{q:"En guidage radar sur un départ, le pilote :",c:["Suit les caps donnés sans corriger le vent","Corrige le vent pour garder la route publiée","Rejoint le SID dès que possible","Vole le cap de piste"],why:"Sur les routes publiées, il corrige le vent ; en guidage radar, non."},
+{q:"Les procédures de départ PANS-OPS supposent :",c:["Tous les moteurs en fonctionnement","Un moteur en panne après V1","Une panne au décollage","Une pente de 2,5 %"],why:"Les procédures de panne moteur relèvent de l'exploitant."}
+]});
+
+/* ================= 8. Procédures d'approche ================= */
+B.push({id:'010-08',title:"8 · Procédures d'approche",
+memo:`
+<h3>Catégories d'avions (Vat = 1,3 Vs0)</h3>
+<dl>
+<dt>A</dt><dd>Vat &lt; 91 kt ; circling 100 kt max</dd>
+<dt>B</dt><dd>91–120 kt ; circling 135 kt</dd>
+<dt>C</dt><dd>121–140 kt ; circling 180 kt</dd>
+<dt>D</dt><dd>141–165 kt ; circling 205 kt</dd>
+<dt>E</dt><dd>166–210 kt ; circling 240 kt</dd>
+</dl>
+<h3>Cinq segments</h3>
+<dl>
+<dt>Arrivée</dt><dd>de la route en route à l'IAF ; STAR si l'aide est à 25 NM ou plus</dd>
+<dt>Initial</dt><dd>IAF → IF ; MOC <b>300 m</b> ; interception de l'IF jusqu'à 90° (précision) ou 120° (non-précision) ; segment DR : 45° max, 10 NM max</dd>
+<dt>Intermédiaire</dt><dd>IF → FAF ; MOC de 300 m réduite à <b>150 m</b> ; on prépare vitesse et configuration</dd>
+<dt>Final</dt><dd>alignement et descente ; FAF idéalement à <b>5 NM</b> (10 NM max) ; en ILS, il commence au <b>FAP</b></dd>
+<dt>Approche interrompue</dt><dd>pente 2,5 %</dd>
+</dl>
+<h3>Précision ILS (OACI)</h3>
+<dl>
+<dt>CAT I</dt><dd>DH ≥ 200 ft ; RVR ≥ 550 m ou visibilité ≥ 800 m ; altimètre barométrique</dd>
+<dt>CAT II</dt><dd>DH 100–200 ft ; RVR ≥ 350 m ; radioaltimètre et directeur de vol</dd>
+<dt>CAT IIIA</dt><dd>DH &lt; 100 ft ou pas de DH ; RVR ≥ 200 m</dd>
+<dt>CAT IIIB</dt><dd>DH &lt; 50 ft ou pas de DH ; RVR 50–200 m</dd>
+<dt>CAT IIIC</dt><dd>ni DH ni RVR</dd>
+<dt>Tenue</dt><dd>la marge d'obstacles suppose au plus <b>la moitié de la déviation</b> du CDI</dd>
+<dt>Glide</dt><dd>2,5° à 3,5° ; 3° obligatoire en CAT II/III ; glide en panne = non-précision</dd>
+<dt>Hauteur roues/antenne glide</dt><dd>A, B 6 m ; C, D 7 m</dd>
+</dl>
+<h3>OCA/H et minima</h3>
+<ul><li>OCA/H est fixée par l'<b>autorité de l'État</b> : la MDA/H ne peut pas être plus basse.</li>
+<li>Référence : seuil en précision ; altitude de l'aérodrome en non-précision (ou seuil s'il est plus de 2 m plus bas).</li>
+<li>Minima système (OACI) : CAT I 200 ft, CAT II 100 ft.</li>
+<li>Pente finale optimale 5,2 % (300 ft/NM, 3°) ; maximale 6,5 % (400 ft/NM, 3,8°).</li>
+<li>Une approche non-précision est dite « directe » si la route finale converge à 30° au plus avec l'axe.</li>
+<li>Sous la MSA uniquement si : aérodrome et relief en vue, guidage radar, ou procédure publiée.</li></ul>
+<h3>Poursuite de l'approche</h3>
+<ul><li>On ne passe pas le repère OM (précision), ni 1000 ft au-dessus de l'aérodrome (non-précision), si la visibilité ou la RVR annoncée est sous le minimum.</li>
+<li>Une fois passé ce point, si elle baisse, on peut continuer jusqu'à la DA/H ou la MDA/H.</li></ul>
+<h3>Inversions et hippodromes</h3>
+<dl>
+<dt>Virage conventionnel 45°/180°</dt><dd>branche à 45° de <b>1 min</b> (cat A, B) ou <b>1 min 15</b> (C, D, E)</dd>
+<dt>Virage 80°/260°</dt><dd>80° puis 260° en sens inverse, 2 min en air calme</dd>
+<dt>Virage de base</dt><dd>routes aller et retour <b>non</b> réciproques</dd>
+<dt>Hippodrome</dt><dd>quand l'orientation de l'attente ne permet pas les deux autres</dd>
+</dl>
+<h3>Approche interrompue</h3>
+<dl>
+<dt>Initiale</dt><dd>du MAPt jusqu'à la montée établie, sans virage</dd>
+<dt>Intermédiaire</dt><dd>MOC 30 m, pente 2,5 %, virages de 15° au plus ; jusqu'à obtenir 50 m de marge</dd>
+<dt>Finale</dt><dd>à partir de 50 m (164 ft) de marge ; virages autorisés</dd>
+</dl>
+<ul><li>Remise de gaz avant le MAPt : rejoindre le MAPt puis suivre la procédure (on peut le survoler plus haut).</li>
+<li>Établi sur un NDB : à 5° près de la route finale.</li></ul>`,
+bank:[
+{q:"Une procédure d'approche comporte :",c:["5 segments : arrivée, initial, intermédiaire, final, approche interrompue","4 segments : initial, intermédiaire, final, atterrissage","3 segments : initial, final, approche interrompue","6 segments"],why:"Chaque segment commence et finit à un repère désigné."},
+{q:"La marge d'obstacles dans le segment initial est de :",c:["300 m (984 ft)","150 m (492 ft)","600 m","90 m"],why:"300 m, réduite à 150 m dans le segment intermédiaire."},
+{q:"Dans le segment intermédiaire, la marge d'obstacles :",c:["Passe de 300 m à 150 m","Est de 300 m constants","Est de 150 m constants","Passe de 150 m à 90 m"],why:"De 300 m à l'IF à 150 m à la fin du segment."},
+{q:"Distance optimale du FAF au seuil en approche non-précision :",c:["5 NM","10 NM","3 NM","15 NM"],why:"5 NM optimal, 10 NM maximum."},
+{q:"En approche de précision ILS, le segment final commence au :",c:["FAP","FAF","IF","MAPt"],why:"FAP : point où l'altitude intermédiaire intercepte le glide."},
+{q:"Angle maximal d'interception de l'IF depuis le segment initial en non-précision :",c:["120°","90°","45°","30°"],why:"90° en précision, 120° en non-précision, 45° pour un segment DR."},
+{q:"Longueur maximale d'un segment DR pour intercepter l'axe :",c:["10 NM","5 NM","10 min","15 NM"],why:"Avec 45° d'interception au plus."},
+{q:"Critères OACI de l'ILS CAT II :",c:["DH entre 100 et 200 ft, RVR d'au moins 350 m","DH d'au moins 200 ft, RVR d'au moins 550 m","DH sous 100 ft, RVR d'au moins 200 m","Pas de DH, RVR d'au moins 50 m"],why:"CAT I 200 ft/550 m, CAT II 100 ft/350 m, CAT IIIA < 100 ft/200 m."},
+{q:"Visibilité au sol minimale pour une approche ILS CAT I (OACI) :",c:["800 m","550 m","350 m","1500 m"],why:"RVR 550 m ou visibilité 800 m."},
+{q:"La marge d'obstacles d'un ILS est garantie si le pilote reste à :",c:["Au plus la moitié de la déviation sur le localizer et le glide","Au plus une déviation complète","Au plus un quart de déviation","Au plus 1,5 point"],why:"Demi-échelle du CDI."},
+{q:"Qui détermine l'OCA/H d'une procédure ?",c:["L'autorité de l'État","L'exploitant","Le commandant de bord","Le contrôle d'approche"],why:"L'exploitant en déduit ensuite ses minima (DA/H, MDA/H)."},
+{q:"En approche non-précision directe, la MDA/H ne peut pas être inférieure à :",c:["L'OCA/H","200 ft","350 ft","400 ft"],why:"L'OCA/H est la limite basse de la MDA/H."},
+{q:"Pente de descente maximale autorisée en finale (hors procédure spéciale) :",c:["6,5 % (environ 3,8°)","5,2 % (3°)","4,5°","10 %"],why:"Optimum 5,2 %, maximum 6,5 %."},
+{q:"Pente de montée normale en approche interrompue :",c:["2,5 %","3,3 %","5 %","0,8 %"],why:"2,5 %."},
+{q:"La phase intermédiaire d'une approche interrompue se termine quand on obtient et peut maintenir :",c:["50 m de marge d'obstacles","30 m de marge","90 m de marge","120 m de marge"],why:"MOC de 30 m pendant la phase, fin à 50 m (164 ft)."},
+{q:"La phase initiale de l'approche interrompue se termine :",c:["Quand la montée est établie","Au MAPt","Quand 50 m de marge sont obtenus","À l'altitude d'approche interrompue"],why:"Elle commence au MAPt, sans virage."},
+{q:"Sur un virage conventionnel 45°/180°, un avion de catégorie C vole la branche à 45° pendant :",c:["1 min 15 s","1 min","1 min 30 s","2 min"],why:"1 min pour A et B, 1 min 15 pour C, D, E."},
+{q:"Une inversion où les routes aller et retour ne sont pas réciproques s'appelle :",c:["Un virage de base (base turn)","Un virage conventionnel (procedure turn)","Un hippodrome","Un 80°/260°"],why:"Procedure turn : routes réciproques."},
+{q:"Vat d'un avion de catégorie B :",c:["91 à 120 kt","Moins de 91 kt","121 à 140 kt","141 à 165 kt"],why:"A < 91, B 91–120, C 121–140, D 141–165, E 166–210."},
+{q:"Une approche non-précision est considérée comme directe si la route finale converge avec l'axe à au plus :",c:["30°","15°","45°","10°"],why:"Sinon c'est une approche indirecte (circling)."},
+{q:"On peut descendre sous la MSA lorsque :",c:["L'aérodrome et le relief sont en vue et le resteront, ou en guidage radar, ou sur une procédure publiée","Le relief seul est en vue","L'ATC l'autorise sans guidage radar","On est à moins de 10 NM"],why:"Les trois cas du manuel."},
+{q:"Une remise de gaz est décidée avant le MAPt. Le pilote :",c:["Rejoint le MAPt puis suit la procédure d'approche interrompue","Vire immédiatement vers le cap d'approche interrompue","Monte à la MSA sur place","Rejoint l'IAF"],why:"Pour rester dans l'espace protégé ; on peut survoler le MAPt plus haut."},
+{q:"Pour un avion de catégorie C ou D, la distance verticale maximale entre les roues et l'antenne glide est de :",c:["7 m","6 m","3 m","8 m"],why:"A et B : 6 m ; C et D : 7 m ; DL : 8 m."},
+{q:"Si le glide d'un ILS tombe en panne, l'approche devient :",c:["Une approche de non-précision","Une approche CAT I dégradée","Une approche à vue","Interdite"],why:"Il ne reste que le guidage latéral."}
+]});
+
+/* ================= 9. Approche indirecte ================= */
+B.push({id:'010-09',title:'9 · Approche indirecte (circling)',
+memo:`
+<h3>Principe</h3>
+<ul><li>Phase <b>à vue</b> après une approche aux instruments, pour atterrir sur une piste mal placée pour une approche directe.</li>
+<li>Toujours considérée comme <b>non-précision</b>, quel que soit le type d'approche.</li>
+<li>On garde la piste en vue. Si on la perd : virage en montée vers la piste d'atterrissage, puis approche interrompue de la piste aux instruments.</li></ul>
+<h3>Aire de manœuvre à vue</h3>
+<ul><li>Arcs centrés sur chaque seuil, reliés par des tangentes ; le rayon dépend de la catégorie et de la vitesse.</li>
+<li>Hypothèses : vent de 25 kt, inclinaison de 20° ou taux 1 (le plus faible).</li>
+<li>Un secteur avec un obstacle gênant peut être exclu : le circling y est interdit.</li>
+<li>L'OCA/H est calculée par catégorie et peut différer.</li></ul>
+<h3>Valeurs OACI</h3>
+<dl>
+<dt>Cat A</dt><dd>MOC 295 ft ; OCH min 394 ft ; visibilité 1,9 km</dd>
+<dt>Cat B</dt><dd>MOC 295 ft ; OCH min 492 ft ; visibilité 2,8 km</dd>
+<dt>Cat C</dt><dd>MOC 394 ft ; OCH min 591 ft ; visibilité 3,7 km</dd>
+<dt>Cat D</dt><dd>MOC 394 ft ; OCH min 689 ft ; visibilité 4,6 km</dd>
+<dt>Cat E</dt><dd>MOC 492 ft ; OCH min 787 ft ; visibilité 6,5 km</dd>
+<dt>Vitesses max</dt><dd>A 100, B 135, C 180, D 205, E 240 kt</dd>
+</dl>`,
+bank:[
+{q:"Vitesse maximale en manœuvre à vue (circling) pour un avion de catégorie B :",c:["135 kt","120 kt","150 kt","100 kt"],why:"A 100, B 135, C 180, D 205, E 240 kt."},
+{q:"Une approche indirecte (circling) est :",c:["Une manœuvre à vue en gardant la piste en vue","Une manœuvre sous guidage radar","Une manœuvre en vue du sol uniquement","Une manœuvre effectuée en IMC"],why:"Visual manoeuvring : la piste reste en vue."},
+{q:"Perte des références visuelles en vent arrière lors d'un circling :",c:["Virage en montée vers la piste d'atterrissage, puis approche interrompue publiée","Virage de 90° vers la piste en attendant de la revoir","Continuer à l'altitude de circling","Rejoindre le FAF"],why:"Puis on suit l'approche interrompue de la piste aux instruments."},
+{q:"Visibilité minimale OACI pour un circling en catégorie B :",c:["2,8 km","1,9 km","3,7 km","1500 m"],why:"A 1,9 ; B 2,8 ; C 3,7 ; D 4,6 ; E 6,5 km."},
+{q:"L'OCA/H de circling est déterminée :",c:["Pour chaque catégorie, et peut différer selon la catégorie","Une seule fois pour toutes les catégories","Seulement pour les catégories A et B","Par l'exploitant"],why:"L'aire dépend de la vitesse, donc de la catégorie."},
+{q:"Un secteur contenant un obstacle important est exclu de l'aire de circling. La procédure publiée :",c:["Interdit le circling dans ce secteur","Interdit tout circling vers cette piste","Autorise le circling seulement en VMC","Recommande d'éviter ce secteur"],why:"Le secteur est interdit."},
+{q:"Quel que soit le type d'approche utilisé avant, un circling est classé :",c:["Non-précision","Précision","CAT I","Approche à vue"],why:"La descente se fait vers une MDA/H."}
+]});
+
+/* ================= 10. Attentes ================= */
+B.push({id:'010-10',title:'10 · Procédures d\'attente',
+memo:`
+<h3>Circuit standard</h3>
+<dl>
+<dt>Sens</dt><dd>virages à <b>droite</b> (gauche si publié)</dd>
+<dt>Virages</dt><dd>taux 1 ou 25° d'inclinaison, le plus faible des deux</dd>
+<dt>Branche d'éloignement</dt><dd><b>1 min</b> jusqu'à 14 000 ft ; <b>1 min 30</b> au-dessus</dd>
+<dt>Chrono</dt><dd>départ à la verticale ou au travers du repère, le plus tardif ; sinon en fin de virage</dd>
+<dt>Vent</dt><dd>corriger cap et temps pour tenir les routes</dd>
+<dt>Niveau</dt><dd>stabilisé au niveau d'attente au moins <b>5 NM</b> avant le repère</dd>
+</dl>
+<h3>Vitesses maximales</h3>
+<dl>
+<dt>Jusqu'à 14 000 ft</dt><dd>230 kt (170 kt cat A/B) ; 280 kt en turbulence</dd>
+<dt>14 000 à 20 000 ft</dt><dd>240 kt</dd>
+<dt>20 000 à 34 000 ft</dt><dd>265 kt</dd>
+<dt>Au-dessus de 34 000 ft</dt><dd>Mach 0,83</dd>
+</dl>
+<h3>Entrées (secteurs ± 5°)</h3>
+<dl>
+<dt>Secteur 1 : parallèle</dt><dd>à la verticale, virage pour suivre la route d'éloignement parallèle, côté non-attente ; puis virage à gauche vers le repère</dd>
+<dt>Secteur 2 : décalée</dt><dd>route à <b>30°</b> de l'inverse de la route d'approche, côté attente ; puis virage à droite pour rejoindre</dd>
+<dt>Secteur 3 : directe</dt><dd>virage à droite et on suit le circuit</dd>
+<dt>Durée branche d'entrée</dt><dd>1 min ou 1 min 30 selon l'altitude</dd>
+</dl>
+<h3>Marges et ATC</h3>
+<ul><li>MOC de 300 m dans l'aire d'attente (600 m en montagne), plus une zone tampon de 5 NM où elle décroît jusqu'à 0.</li>
+<li>« Shuttle » : monter ou descendre dans l'attente.</li>
+<li>Séparation verticale entre avions empilés : 1000 ft.</li>
+<li>Pour un départ à heure fixe, ajuster les branches pour quitter le repère à l'heure.</li></ul>`,
+bank:[
+{q:"Sauf indication contraire, les virages d'un circuit d'attente se font :",c:["À droite","À gauche","Dans le sens du vent","Au choix du pilote"],why:"Circuit standard à droite."},
+{q:"Dans une attente, l'inclinaison est de :",c:["Taux 1 ou 25°, la plus faible des deux","Taux 1 ou 20°, la plus faible","25° constants","30° maximum"],why:"Taux 1 ou 25°."},
+{q:"À FL150, la branche d'éloignement d'une attente dure :",c:["1 min 30","1 min","2 min","45 s"],why:"1 min jusqu'à 14 000 ft, 1 min 30 au-dessus."},
+{q:"Le chronométrage de la branche d'éloignement commence :",c:["À la verticale ou au travers du repère, le plus tardif des deux","À la verticale du repère","Au début du virage d'éloignement","En fin de branche d'approche"],why:"Si le travers est indéterminable : en fin de virage."},
+{q:"Autorisé à attendre à 6000 ft, le pilote doit être stabilisé à ce niveau au moins :",c:["5 NM avant le repère","10 NM avant le repère","5 min avant le repère","À la verticale du repère"],why:"5 NM avant le repère d'attente."},
+{q:"Vitesse maximale en attente jusqu'à 14 000 ft (conditions normales, cat C et plus) :",c:["230 kt","240 kt","265 kt","280 kt"],why:"280 kt réservés à la turbulence, après accord ATC."},
+{q:"Une montée ou une descente dans un circuit d'attente s'appelle :",c:["Un shuttle","Un virage conventionnel","Un hippodrome","Un virage de base"],why:"Shuttle."},
+{q:"L'entrée décalée (secteur 2) se fait sur une route à :",c:["30° de l'inverse de la route d'approche, côté attente","45° de la route d'approche","Parallèle à la route d'approche, côté non-attente","90° de la route d'approche"],why:"Offset : 30°."},
+{q:"Durée maximale de la branche décalée à 30° d'une entrée en attente :",c:["1 min 30","1 min","2 min","3 min"],why:"1 min jusqu'à 14 000 ft, 1 min 30 au-dessus."},
+{q:"Autour de l'aire d'attente, la zone tampon où la marge décroît mesure :",c:["5 NM","2 NM","10 NM","25 NM"],why:"MOC de 300 m (600 m en montagne) dans l'aire, puis 5 NM de zone tampon."}
+]});
+
+/* ================= 11. Calage altimétrique ================= */
+B.push({id:'010-11',title:'11 · Calage altimétrique',
+memo:`
+<h3>Calages</h3>
+<dl>
+<dt>QNH</dt><dd>au sol, l'altimètre lit l'altitude de l'aérodrome</dd>
+<dt>QFE</dt><dd>au sol, il lit 0 ; utilisable si on reste dans le circuit</dd>
+<dt>SPS</dt><dd>calage standard 1013 hPa → niveaux de vol</dd>
+<dt>QNE</dt><dd>ce que lit l'altimètre au sol <b>avec 1013 affiché</b> (pas 1013 lui-même)</dd>
+</dl>
+<h3>Transition</h3>
+<dl>
+<dt>Altitude de transition</dt><dd>fixée par l'<b>État</b> pour chaque aérodrome ; aussi basse que possible, normalement <b>≥ 3000 ft</b> ; publiée dans l'AIP</dd>
+<dt>Niveau de transition</dt><dd>premier niveau de vol disponible au-dessus de l'altitude de transition ; varie avec le QNH ; fixé par le contrôle d'approche ou la tour</dd>
+<dt>Couche de transition</dt><dd>entre les deux</dd>
+<dt>En montée</dt><dd>on affiche 1013 à l'<b>altitude</b> de transition</dd>
+<dt>En descente</dt><dd>on affiche le QNH au <b>niveau</b> de transition</dd>
+<dt>Annonce dans la couche</dt><dd>en montée : niveau de vol ; en descente : altitude</dd>
+</dl>
+<h3>Règles</h3>
+<ul><li>À ou sous l'altitude de transition : position verticale en <b>altitude</b>. Au-dessus du niveau de transition : en niveau de vol.</li>
+<li>QNH donné dans la clairance de roulage ; niveau de transition donné avant de l'atteindre en descente ou dans la clairance d'approche.</li>
+<li>Après une clairance d'approche, on peut passer en altitude au-dessus du niveau de transition pour une descente continue.</li>
+<li>Niveau de vol utilisable le plus bas : celui qui correspond à l'altitude minimale de vol ou juste au-dessus.</li>
+<li>Tolérance altimètre au sol : ± 60 ft (essai jusqu'à 30 000 ft), ± 80 ft (jusqu'à 50 000 ft).</li>
+<li>Sur les cartes : <b>2000 (1485)</b> = altitude, et hauteur entre parenthèses.</li>
+<li>1 hPa ≈ 27 ft en atmosphère standard (manuel).</li></ul>`,
+bank:[
+{q:"L'altitude de transition est normalement d'au moins :",c:["3000 ft","1000 ft","1500 ft","5000 ft"],why:"Aussi basse que possible, normalement pas moins de 3000 ft."},
+{q:"Qui fixe l'altitude de transition d'un aérodrome ?",c:["L'autorité de l'État","Le contrôle d'approche","L'exploitant","La tour de contrôle"],why:"Le niveau de transition, lui, est déterminé par l'approche ou la tour."},
+{q:"Le niveau de transition est :",c:["Le premier niveau de vol disponible au-dessus de l'altitude de transition","Le niveau le plus haut sous l'altitude de transition","Le sommet de la CTR","Toujours le FL50"],why:"Il varie avec le QNH."},
+{q:"En montée, un IFR passe du QNH à 1013 :",c:["En franchissant l'altitude de transition","En franchissant le niveau de transition","Dans la couche de transition","Quand l'ATC le demande"],why:"Montée : altitude de transition. Descente : niveau de transition."},
+{q:"En descente, le QNH de l'aérodrome est affiché :",c:["En franchissant le niveau de transition","En franchissant l'altitude de transition","À 3000 ft AMSL","À 1000 ft sol"],why:"Sauf clairance d'approche qui permet de passer en altitude plus tôt."},
+{q:"À ou sous l'altitude de transition, la position verticale est exprimée en :",c:["Altitude","Niveau de vol","Hauteur","Au choix du pilote"],why:"Au-dessus : niveau de vol."},
+{q:"En montée dans la couche de transition, la position verticale est annoncée en :",c:["Niveau de vol","Altitude","Hauteur","Altitude puis niveau"],why:"Montée : 1013 déjà affiché, donc niveau de vol. Descente : QNH affiché, donc altitude."},
+{q:"Le QNE est :",c:["L'indication de l'altimètre au sol quand 1013 hPa est affiché","La pression standard 1013 hPa","Le QNH corrigé de la température","Le QFE ramené au niveau de la mer"],why:"Utilisé quand le QNH sort de la plage du calage."},
+{q:"Tolérance d'un altimètre testé sur une plage de 0 à 30 000 ft :",c:["± 60 ft","± 80 ft","± 30 ft","± 100 ft"],why:"± 80 ft pour une plage de 0 à 50 000 ft."},
+{q:"Le niveau de transition est communiqué à l'équipage :",c:["Avant de l'atteindre en descente, dans la clairance d'approche, ou sur demande","Uniquement dans l'ATIS","Uniquement au roulage","Uniquement sur demande"],why:"Trois cas prévus."},
+{q:"Sur une carte, « 2000 (1485) » signifie :",c:["2000 ft d'altitude, soit 1485 ft de hauteur","2000 ft de hauteur, 1485 ft d'altitude","Un niveau de vol 20 et une hauteur de 1485 ft","2000 m et 1485 ft"],why:"Altitude en gras, hauteur entre parenthèses."}
+]});
+
 LI.register({id:'010',code:'010',kind:'atpl',title:'Droit aérien',
  intro:"Air Law : conventions internationales, licences, règles de l'air, procédures, espaces, services ATS, aérodromes. Une fiche et des QCM par chapitre du manuel.",
  blocks:B});
