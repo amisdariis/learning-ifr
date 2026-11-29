@@ -338,6 +338,11 @@ function viewMemo(b){
 }
 
 /* ================= Entraînement ================= */
+/* Une question de banque ne revient pas dans la même séance (tant que l'app reste ouverte). */
+const SKEY='learning-ifr-seen';let SEEN=new Set();try{SEEN=new Set(JSON.parse(sessionStorage.getItem(SKEY)||'[]'))}catch(e){}
+const saveSeen=()=>{try{sessionStorage.setItem(SKEY,JSON.stringify([...SEEN]))}catch(e){}};
+const qKey=q=>q.q+'|'+q.c[0];
+let curScope='';
 let pool=[],recent=[],cur=null,t0=0,tick=null,done=false,voice=false,phase='idle',lastSpoken='',autoT=null,scopeLbl='';
 function buildPool(scope){
  let blocks=[];
@@ -348,7 +353,7 @@ function buildPool(scope){
  return blocks.map(b=>({b,items:[...(b.gens||[]).map((g,i)=>({k:'g'+i,g})),...(b.bank||[]).map((q,i)=>({k:'q'+i,q}))]})).filter(x=>x.items.length);
 }
 function viewPractice(scope){
- pool=buildPool(scope);recent=[];
+ pool=buildPool(scope);recent=[];curScope=scope;
  if(!pool.length){$('view').innerHTML='<p>Rien à réviser ici pour l\'instant.</p>';return}
  $('brand').textContent=scopeLbl;
  $('view').innerHTML=`
@@ -356,7 +361,7 @@ function viewPractice(scope){
  <p class="note" id="voiceNote" hidden></p>
  <article class="card">
   <div class="card-head"><div><div class="cat" id="cat"></div><div class="ttl" id="ttl"></div></div>
-   <div class="head-r"><a class="btn small ghost" id="memoLink" href="#">Fiche</a><span class="timer" id="timer">0 s</span></div></div>
+   <div class="head-r"><a class="btn small ghost" id="memoLink" href="#">Fiche</a><span class="timer" id="left"></span><span class="timer" id="timer">0 s</span></div></div>
   <div class="readouts" id="ro"></div>
   <div class="qfig" id="fig" hidden></div>
   <p class="q" id="q"></p>
@@ -378,19 +383,36 @@ function viewPractice(scope){
  $('pm').onclick=()=>{const i=$('ans');i.value=i.value.startsWith('-')?i.value.slice(1):'-'+i.value;i.focus()};
  nextQ();
 }
+function bankKeys(){const k=new Set();pool.forEach(x=>x.items.forEach(it=>{if(it.q)k.add(qKey(it.q))}));return k}
 function pickItem(){
- for(let n=0;n<20;n++){const x=P(pool),it=P(x.items),key=x.b.id+it.k;
-  if(!recent.includes(key)||n===19){recent.push(key);if(recent.length>Math.min(4,pool.reduce((s,p)=>s+p.items.length,0)-1))recent.shift();return{b:x.b,it}}}
+ const fresh=[],gens=[];
+ pool.forEach(x=>x.items.forEach(it=>{if(it.g)gens.push({b:x.b,it});else if(!SEEN.has(qKey(it.q)))fresh.push({b:x.b,it})}));
+ const r=Math.floor(Math.random()*(fresh.length+gens.length));
+ if(!fresh.length&&!gens.length)return null;
+ if(r<fresh.length)return fresh[r];
+ for(let n=0;n<20;n++){const p=P(gens),key=p.b.id+p.it.k;
+  if(!recent.includes(key)||n===19){recent.push(key);if(recent.length>Math.min(4,gens.length-1))recent.shift();return p}}
+}
+function seriesDone(){
+ clearTimeout(autoT);clearInterval(tick);stopListen();phase='idle';
+ const keys=bankKeys(),m=curScope.startsWith('m:')?MOD[curScope.slice(2)]:curScope.startsWith('b:')&&BLK[curScope.slice(2)]?BLK[curScope.slice(2)].mod:null;
+ document.querySelector('.card').innerHTML=`<div><div class="cat">Série terminée</div><div class="ttl">${esc(scopeLbl)}</div></div>
+  <p class="q">Tu as vu les ${keys.size} questions de cette série, chacune une seule fois.</p>
+  <div class="row"><button type="button" class="primary" id="restart">Recommencer dans un nouvel ordre</button>${m&&m.kind==='atpl'?`<a class="btn" href="#/e/${m.id}">Examen blanc</a>`:''}</div>`;
+ $('restart').onclick=()=>{keys.forEach(k=>SEEN.delete(k));saveSeen();viewPractice(curScope)};
+ if(voice)speak(`Série terminée. Tu as vu les ${keys.size} questions.`);
 }
 function makeQ({b,it}){
  if(it.g)return Object.assign(it.g(),{type:'num',b});
  const q=it.q,order=[0,1,2,3].slice(0,q.c.length).sort(()=>Math.random()-.5);
- return{type:'qcm',b,t:b.title,q:q.q,choices:order.map(i=>q.c[i]),good:order.indexOf(0),why:q.why,fig:q.fig||'',ro:[]};
+ return{type:'qcm',b,t:b.title,q:q.q,choices:order.map(i=>q.c[i]),good:order.indexOf(0),why:q.why,fig:q.fig||'',key:qKey(q),ro:[]};
 }
 const L='ABCD';
 function nextQ(){
  clearTimeout(autoT);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();
- cur=makeQ(pickItem());done=false;phase='ask';
+ const pk=pickItem();if(!pk)return seriesDone();
+ cur=makeQ(pk);done=false;phase='ask';
+ {const k=bankKeys();let v=0;k.forEach(x=>{if(SEEN.has(x))v++});$('left').textContent=k.size?(v+1)+'/'+k.size:''}
  $('cat').textContent=(cur.b.mod.kind==='atpl'?cur.b.mod.code+' · '+cur.b.mod.title:cur.b.title);$('ttl').textContent=cur.t;
  $('memoLink').href='#/f/'+cur.b.id;
  $('ro').innerHTML=(cur.ro||[]).map(([l,v])=>`<div class="ro"><span>${l}</span><b>${v}</b></div>`).join('');$('ro').hidden=!(cur.ro||[]).length;
@@ -415,7 +437,7 @@ function judge({skipped,pick}){
  let good=false,yours='';
  if(cur.type==='num'&&!skipped){const v=parseNum($('ans').value);if(isNaN(v)){$('ans').focus();return}good=cur.ok(v,cur.a);yours=$('ans').value}
  if(cur.type==='qcm'&&pick!==undefined){good=pick===cur.good;yours=L[pick]}
- done=true;phase='verdict';stopListen();clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);
+ done=true;phase='verdict';if(cur.key){SEEN.add(cur.key);saveSeen()}stopListen();clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);
  S.tot++;const st=S.by[cur.b.id]||(S.by[cur.b.id]={t:0,o:0});st.t++;
  if(good){S.ok++;st.o++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;save();
  document.querySelector('.score').outerHTML=scoreLine();
@@ -492,7 +514,7 @@ const PASS=75;
 let X=null,examTick=null,reading=false;
 const unlockTTS=()=>{if(LI.sim&&LI.sim.unlockTTS)LI.sim.unlockTTS()};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function examPlan(m){const all=m.blocks.flatMap(b=>(b.bank||[]).map(q=>({b,q})));const [N,T]=EXAM[m.code]||[40,60];
+function examPlan(m){const seen=new Set(),all=m.blocks.flatMap(b=>(b.bank||[]).map(q=>({b,q}))).filter(x=>{const k=qKey(x.q);if(seen.has(k))return false;seen.add(k);return true});const [N,T]=EXAM[m.code]||[40,60];
  const n=Math.min(N,all.length);return{all,N,T,n,t:Math.max(5,Math.round(T*n/N))}}
 function drawExam(all,n){
  const g={};all.forEach(x=>(g[x.b.id]=g[x.b.id]||[]).push(x));const gs=Object.values(g).map(shuf);
