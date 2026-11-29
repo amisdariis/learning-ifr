@@ -1,5 +1,5 @@
 // Learning IFR : cache hors ligne. Ajouter chaque nouveau fichier de modules/ dans SHELL et changer VERSION.
-const VERSION='v15';
+const VERSION='v16';
 const CACHE = 'learning-ifr-' + VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -7,7 +7,7 @@ const SHELL = [
   './modules/ifr-calcul-mental.js',
   './modules/010-droit-aerien.js',
   './modules/022-instrumentation.js',
-  './sim.js',
+  './sim.js','./sync.js',
   './modules/tour-de-piste.js'
 ];
 self.addEventListener('install', e => {

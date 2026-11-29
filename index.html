@@ -195,6 +195,7 @@ const FL=f=>'FL'+String(f).padStart(3,'0');
 <script src="modules/022-instrumentation.js"></script>
 <script src="sim.js"></script>
 <script src="modules/tour-de-piste.js"></script>
+<script src="sync.js"></script>
 
 <script>
 /* ================= Programme ATPL (EASA) ================= */
@@ -271,7 +272,10 @@ function speak(text,cb){
 const KEY='learning-ifr-v1';
 let S={tot:0,ok:0,streak:0,best:0,by:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}LI.sync&&LI.sync.dirty()};
+/* Historique par question : S.q[hash] = [essais, justes, dernière réponse juste 0/1, date] */
+const qHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+function logQ(key,good){S.q=S.q||{};const h=qHash(key),r=S.q[h]||(S.q[h]=[0,0,0,0]);r[0]++;if(good)r[1]++;r[2]=good?1:0;r[3]=Date.now()}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function acc(ids){let t=0,o=0;ids.forEach(id=>{const b=S.by[id];if(b){t+=b.t;o+=b.o}});return{t,o,p:t?Math.round(o/t*100):0}}
@@ -291,6 +295,7 @@ function render(){
  if(kind==='f'&&BLK[arg])return viewMemo(BLK[arg]);
  if(kind==='p')return viewPractice(arg||'all');
  if(kind==='e'&&MOD[arg])return viewExam(MOD[arg]);
+ if(kind==='compte')return LI.sync.view();
  if(kind==='s'&&BLK[arg]&&BLK[arg].sim)return LI.sim.view(BLK[arg]);
  viewHome();
 }
@@ -311,7 +316,7 @@ function viewHome(){
  <div class="row">${scoreLine()}<button type="button" class="primary" id="mix">Révision mixte</button></div>
  <section><h2>Pratique</h2><div style="height:10px"></div><div class="list">${prat.map(m=>modRow(m,m.code,m.title)).join('')}</div></section>
  <section><h2>Théorie ATPL (EASA)</h2><div style="height:10px"></div><div class="list">${ATPL.map(([c,t])=>modRow(byCode[c],c,t)).join('')}</div></section>
- <div class="foot"><p>Progression enregistrée sur cet appareil.</p><div class="row"><button type="button" class="ghost small" id="av">Son et micro</button><button type="button" class="ghost small" id="reset">Remettre à zéro</button></div></div>`;
+ <div class="foot"><p>Progression enregistrée sur cet appareil.</p><div class="row"><a class="btn small" href="#/compte" id="acct">${LI.sync.label()}</a><button type="button" class="ghost small" id="av">Son et micro</button><button type="button" class="ghost small" id="reset">Remettre à zéro</button></div></div>`;
  $('av').onclick=()=>LI.sim.avDialog(null);
  $('mix').onclick=()=>go('/p/all');
  let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Confirmer la remise à zéro';setTimeout(()=>{armed=false;if($('reset'))$('reset').textContent='Remettre à zéro'},3000);return}
@@ -437,7 +442,7 @@ function judge({skipped,pick}){
  let good=false,yours='';
  if(cur.type==='num'&&!skipped){const v=parseNum($('ans').value);if(isNaN(v)){$('ans').focus();return}good=cur.ok(v,cur.a);yours=$('ans').value}
  if(cur.type==='qcm'&&pick!==undefined){good=pick===cur.good;yours=L[pick]}
- done=true;phase='verdict';if(cur.key){SEEN.add(cur.key);saveSeen()}stopListen();clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);
+ done=true;phase='verdict';if(cur.key){SEEN.add(cur.key);saveSeen();logQ(cur.key,good)}stopListen();clearInterval(tick);const sec=Math.round((Date.now()-t0)/1000);
  S.tot++;const st=S.by[cur.b.id]||(S.by[cur.b.id]={t:0,o:0});st.t++;
  if(good){S.ok++;st.o++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;save();
  document.querySelector('.score').outerHTML=scoreLine();
@@ -521,7 +526,7 @@ function drawExam(all,n){
  const want=gs.map(x=>x.length*n/all.length),base=want.map(Math.floor);let rem=n-base.reduce((a,b)=>a+b,0);
  shuf(want.map((w,i)=>[w-base[i],i])).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>base[i]++);
  return shuf(gs.flatMap((x,i)=>x.slice(0,base[i]))).map(({b,q})=>{const o=shuf([0,1,2,3].slice(0,q.c.length));
-  return{b,q:q.q,fig:q.fig||'',choices:o.map(i=>q.c[i]),good:o.indexOf(0),why:q.why,pick:-1,flag:false}});
+  return{b,q:q.q,key:qKey(q),fig:q.fig||'',choices:o.map(i=>q.c[i]),good:o.indexOf(0),why:q.why,pick:-1,flag:false}});
 }
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function viewExam(m){
@@ -605,7 +610,7 @@ function examSpeech(alts){
 function examFinish(){
  if(!X||X.done)return;clearInterval(examTick);stopListen();if('speechSynthesis' in window)speechSynthesis.cancel();
  X.done=true;X.t1=Math.min(Date.now(),X.end);phase='idle';
- let ok=0;X.qs.forEach(q=>{const g=q.pick===q.good;if(g)ok++;const st=S.by[q.b.id]||(S.by[q.b.id]={t:0,o:0});st.t++;if(g)st.o++});
+ let ok=0;X.qs.forEach(q=>{const g=q.pick===q.good;if(g)ok++;logQ(q.key,g);const st=S.by[q.b.id]||(S.by[q.b.id]={t:0,o:0});st.t++;if(g)st.o++});
  S.tot+=X.qs.length;S.ok+=ok;X.ok=ok;X.p=Math.round(ok/X.qs.length*100);
  S.exams=S.exams||{};(S.exams[X.m.id]=S.exams[X.m.id]||[]).push({d:Date.now(),s:ok,n:X.qs.length,p:X.p});save();
  $('voice').hidden=true;
@@ -656,6 +661,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 $('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').style.display='none'};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();
+LI.sync.init();
 </script>
 </body>
 </html>
